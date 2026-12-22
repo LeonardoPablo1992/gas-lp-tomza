@@ -1,4 +1,4 @@
-# Tomza Querétaro · Gas LP a domicilio
+# TOMZA Querétaro · Gas LP a domicilio
 
 Landing page de una sola página para pedidos de gas LP en Querétaro. Los pedidos llegan por WhatsApp.
 
@@ -6,7 +6,7 @@ Landing page de una sola página para pedidos de gas LP en Querétaro. Los pedid
 - Calculadora con tanque estacionario y medidor que se gira: según el nivel actual, calcula los litros y el costo para llenar hasta 90%.
 - Ventana "¿Cuánto me alcanza?": el cliente escribe el precio del día y el monto, y ve los litros.
 - Formulario de pedido que abre WhatsApp con el mensaje ya escrito.
-- Sección **Tomza Negocios**: ventajas, comparativa y formulario de cotización.
+- Sección **TOMZA Negocios**: ventajas, comparativa y formulario de cotización.
 - Consejos de seguridad y preguntas frecuentes.
 
 ## Cómo actualizarla
