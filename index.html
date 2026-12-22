@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomza Querétaro · Gas LP a domicilio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<style>
+:root{
+  --rojo:#D9232E; --rojo-osc:#B01822;
+  --azul:#1A3D7C; --azul-osc:#0F2A5C; --azul-cl:#1F63B0;
+  --naranja:#F0762B; --amarillo:#F5B21E;
+  --gris:#F3F5F9; --texto:#1B2333; --muted:#5B6478;
+  --radio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--texto);background:#fff;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.franja{height:8px;background:linear-gradient(90deg,var(--rojo) 0 35%,var(--azul) 35% 60%,var(--amarillo) 60% 80%,var(--naranja) 80%)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(15,42,92,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.nav img{height:46px;display:block}
+.nav ul{display:flex;gap:22px;list-style:none;font-weight:700;font-size:.92rem;color:var(--azul)}
+.nav ul a{text-decoration:none;white-space:nowrap}
+.nav .btn{white-space:nowrap}
+.solo-movil{display:none}
+.nav ul a:hover{color:var(--rojo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 24px;font-size:1rem;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-rojo{background:var(--rojo);color:#fff;box-shadow:0 6px 18px rgba(217,35,46,.35)}
+.btn-rojo:hover{background:var(--rojo-osc)}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-blanco{background:#fff;color:var(--azul)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.35)}
+.btn svg{width:20px;height:20px;flex:none}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;color:var(--azul)}
+.menu-btn svg{width:30px;height:30px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--azul-osc),var(--azul) 55%,var(--azul-cl));color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:700}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.08;font-weight:800;margin:18px 0 14px}
+.hero h1 .tag{display:inline-block;background:var(--rojo);padding:2px 14px;border-radius:6px;transform:skew(-6deg)}
+.hero h1 .tag span{display:inline-block;transform:skew(6deg)}
+.hero p.lead{font-size:1.12rem;opacity:.92;max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .tel{margin-top:18px;font-weight:700;opacity:.9;font-size:.95rem}
+.hero .tel a{font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--amarillo)}
+.hero-img{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:6px solid #fff;transform:rotate(1.5deg)}
+.hero-img img{width:100%;display:block}
+
+/* Beneficios */
+.beneficios{margin-top:-34px;position:relative;z-index:2}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border-radius:var(--radio);padding:22px;box-shadow:0 10px 30px rgba(15,42,92,.10);border-top:5px solid var(--rojo)}
+.card:nth-child(2){border-top-color:var(--azul)}
+.card:nth-child(3){border-top-color:var(--amarillo)}
+.card:nth-child(4){border-top-color:var(--naranja)}
+.card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--gris);color:var(--azul);margin-bottom:12px}
+.card .ico svg{width:24px;height:24px}
+.card h3{font-size:1.02rem;font-weight:800;color:var(--azul);margin-bottom:4px}
+.card p{font-size:.9rem;color:var(--muted)}
+
+section.bloque{padding:78px 0}
+.titulo{text-align:center;max-width:680px;margin:0 auto 40px}
+.titulo .eyebrow{color:var(--rojo);font-weight:800;letter-spacing:.08em;font-size:.8rem;text-transform:uppercase}
+.titulo h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;color:var(--azul);line-height:1.15;margin:6px 0 10px}
+.titulo p{color:var(--muted)}
+
+/* Calculadora + pedido */
+.gris{background:var(--gris)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(15,42,92,.08)}
+.panel h3{font-size:1.25rem;font-weight:800;color:var(--azul);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.panel h3 .num{width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.panel .sub{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+label{display:block;font-weight:700;font-size:.86rem;color:var(--azul);margin:14px 0 6px}
+input,select,textarea{width:100%;font-family:inherit;font-size:1rem;padding:12px 14px;border:2px solid #DDE2EC;border-radius:12px;background:#fff;color:var(--texto);transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-cl)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;background:var(--gris);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-family:inherit;font-weight:700;color:var(--muted);cursor:pointer;font-size:.9rem}
+.seg button.on{background:#fff;color:var(--azul);box-shadow:0 2px 8px rgba(15,42,92,.12)}
+
+.tanque-esc{margin-top:6px;background:linear-gradient(180deg,#EAF2FB,#F7FAFE 70%,#E3E8EF 70%,#D9DFE8);border-radius:16px;padding:14px 10px 6px;position:relative}
+.tanque-esc svg{width:100%;height:auto;display:block}
+.tanque-esc .vista{position:absolute;top:10px;left:12px;font-size:.7rem;font-weight:800;color:var(--muted);background:#fff;border-radius:999px;padding:3px 9px;letter-spacing:.04em;text-transform:uppercase}
+#liqG{transition:transform .35s ease}
+.ola{animation:ola 3s linear infinite}
+@keyframes ola{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+.medidor{display:flex;align-items:center;gap:18px;margin-top:16px}
+.dial{width:190px;flex:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:50%}
+.dial:active{cursor:grabbing}
+.dial:focus-visible{outline:3px solid var(--azul-cl);outline-offset:4px}
+.dial svg{width:100%;display:block}
+#aguja{transition:transform .12s ease-out;transform-origin:100px 100px}
+.dial.arrastrando #aguja{transition:none}
+.med-info{flex:1}
+.med-info .estado{display:inline-block;font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+.estado.bajo{background:#FDECEC;color:var(--rojo-osc)}
+.estado.medio{background:#FFF4E0;color:#A55A00}
+.estado.ok{background:#E7F8EE;color:#11733A}
+.med-info .big{font-size:2.4rem;font-weight:800;color:var(--azul);line-height:1}
+.pasos-btn{display:flex;gap:8px;margin-top:10px}
+.pasos-btn button{width:42px;height:42px;border-radius:12px;border:2px solid #DDE2EC;background:#fff;font-size:1.3rem;font-weight:800;color:var(--azul);cursor:pointer}
+.pasos-btn button:hover{border-color:var(--rojo);color:var(--rojo)}
+@media (max-width:520px){.medidor{flex-direction:column;text-align:center}.pasos-btn{justify-content:center}.dial{width:210px}}
+input[type=range]{padding:0;border:0;accent-color:var(--rojo);height:30px}
+.resultado{margin-top:20px;background:linear-gradient(135deg,var(--azul),var(--azul-cl));color:#fff;border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resultado .k{font-size:.78rem;opacity:.85;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.resultado .v{font-size:1.7rem;font-weight:800}
+.nota{font-size:.78rem;color:var(--muted);margin-top:10px}
+.zona-ok{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700;font-size:.9rem;display:none}
+.zona-ok.si{display:block;background:#E7F8EE;color:#11733A}
+.zona-ok.no{display:block;background:#FDECEC;color:var(--rojo-osc)}
+.form-fin{margin-top:22px}
+.form-fin .btn{width:100%}
+.err{color:var(--rojo);font-size:.85rem;font-weight:700;margin-top:10px;min-height:1em}
+
+/* Pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:p}
+.paso{text-align:center;padding:10px}
+.paso .c{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--rojo);color:#fff;font-weight:800;font-size:1.5rem;box-shadow:0 0 0 8px rgba(217,35,46,.12)}
+.paso:nth-child(2) .c{background:var(--azul);box-shadow:0 0 0 8px rgba(26,61,124,.12)}
+.paso:nth-child(3) .c{background:var(--naranja);box-shadow:0 0 0 8px rgba(240,118,43,.15)}
+.paso h3{color:var(--azul);font-weight:800;margin-bottom:6px}
+.paso p{color:var(--muted);font-size:.95rem}
+
+/* Seguridad tabs */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:2px solid var(--azul);background:#fff;color:var(--azul);font-family:inherit;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--azul);color:#fff}
+.tab-body{max-width:760px;margin:0 auto;background:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 10px 30px rgba(15,42,92,.08);display:none}
+.tab-body.on{display:block;animation:fade .3s}
+.tab-body ul{list-style:none;display:grid;gap:12px}
+.tab-body li{display:flex;gap:12px;align-items:flex-start}
+.tab-body li b{color:var(--azul)}
+.tab-body li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--rojo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.alerta{margin-top:18px;background:#FFF4E5;border-left:5px solid var(--naranja);padding:14px 16px;border-radius:10px;font-size:.92rem}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(15,42,92,.07);overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:800;color:var(--azul);display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--rojo);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 18px;color:var(--muted)}
+
+/* CTA final */
+.cta-final{background:linear-gradient(135deg,var(--rojo),var(--rojo-osc));color:#fff;text-align:center;padding:64px 0}
+.cta-final h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;line-height:1.15}
+.cta-final p{opacity:.92;margin:10px 0 24px}
+.cta-final .num-grande{display:inline-block;font-size:clamp(2rem,5vw,3rem);font-weight:800;background:#fff;color:var(--azul);padding:8px 28px;border-radius:999px;text-decoration:none;margin-bottom:18px}
+
+footer{background:var(--azul-osc);color:rgba(255,255,255,.8);padding:34px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
+
+.flotante{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pulso 2.4s infinite}
+.flotante svg{width:34px;height:34px}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+
+/* Modal litros por precio */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(15,42,92,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex;animation:fade .25s}
+.modal-box{background:#fff;border-radius:22px;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.modal-head{background:linear-gradient(135deg,var(--rojo),var(--rojo-osc));color:#fff;padding:22px 24px;position:relative;border-radius:22px 22px 0 0}
+.modal-head h3{font-size:1.3rem;font-weight:800;line-height:1.2}
+.modal-head p{font-size:.88rem;opacity:.9;margin-top:4px}
+.cerrar{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+.modal-body{padding:22px 24px 24px}
+.precio-hoy{display:flex;align-items:center;gap:10px;background:var(--gris);border-radius:14px;padding:12px 14px}
+.precio-hoy span{font-weight:800;color:var(--azul);font-size:.9rem;flex:1}
+.precio-hoy input{width:120px;text-align:right;font-weight:800;font-size:1.1rem;padding:8px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:2px solid #DDE2EC;background:#fff;border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:800;color:var(--azul);cursor:pointer}
+.chips button.on{border-color:var(--rojo);background:var(--rojo);color:#fff}
+.monto-input{position:relative;margin-top:10px}
+.monto-input b{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.monto-input input{padding-left:30px;font-weight:800;font-size:1.15rem}
+.res-litros{margin-top:18px;text-align:center;background:linear-gradient(135deg,var(--azul),var(--azul-cl));color:#fff;border-radius:18px;padding:20px}
+.res-litros .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;opacity:.85}
+.res-litros .v{font-size:2.6rem;font-weight:800;line-height:1.1}
+.res-litros .s{font-size:.85rem;opacity:.85;margin-top:4px}
+.btn-litros{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--rojo);border:2px solid var(--rojo);font-weight:800;font-family:inherit;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.9rem;margin-top:14px}
+.btn-litros:hover{background:var(--rojo);color:#fff}
+
+/* Negocios */
+.btn-neg{background:var(--azul);color:#fff;padding:11px 20px;font-size:.92rem}
+.btn-neg:hover{background:var(--azul-osc)}
+.nav-ctas{display:flex;gap:10px}
+.negocios{background:linear-gradient(160deg,var(--azul-osc),var(--azul) 60%,var(--azul-cl));color:#fff;position:relative;overflow:hidden}
+.negocios::before{content:"";position:absolute;left:-140px;bottom:-140px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.05)}
+.negocios .titulo h2{color:#fff}
+.negocios .titulo p{color:rgba(255,255,255,.85)}
+.negocios .titulo .eyebrow{color:var(--amarillo)}
+.giros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:-14px 0 36px}
+.giros span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+.dif{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:1}
+.dif .item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px;transition:transform .2s,background .2s}
+.dif .item:hover{transform:translateY(-4px);background:rgba(255,255,255,.13)}
+.dif .item .ic{font-size:1.6rem;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#fff;margin-bottom:12px}
+.dif .item h3{font-weight:800;font-size:1.05rem;margin-bottom:4px}
+.dif .item p{font-size:.9rem;opacity:.85}
+.comparativa{margin-top:44px;background:#fff;color:var(--texto);border-radius:20px;overflow:hidden;position:relative;z-index:1;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.comparativa table{width:100%;border-collapse:collapse;font-size:.93rem}
+.comparativa th,.comparativa td{padding:14px 18px;text-align:left;border-bottom:1px solid #E6EAF1}
+.comparativa thead th{background:var(--gris);font-weight:800;color:var(--azul)}
+.comparativa thead th:last-child{background:var(--rojo);color:#fff}
+.comparativa td:first-child{font-weight:700;color:var(--azul)}
+.comparativa td:nth-child(2){color:var(--muted)}
+.comparativa td:last-child{font-weight:700;background:#FFF7F7}
+.neg-form{margin-top:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;position:relative;z-index:1}
+.neg-form h3{font-size:1.6rem;font-weight:800;line-height:1.2}
+.neg-form .lista{list-style:none;margin-top:14px;display:grid;gap:8px;opacity:.92}
+.neg-form .panel{color:var(--texto)}
+.consumo-res{margin-top:14px;background:var(--gris);border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--azul);font-weight:700}
+@media (max-width:900px){.dif{grid-template-columns:1fr 1fr}.neg-form{grid-template-columns:1fr}.comparativa{overflow-x:auto}.comparativa table{min-width:560px}}
+@media (max-width:520px){.dif{grid-template-columns:1fr}}
+
+@media (max-width:900px){
+  .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 20px;gap:16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .nav ul.abierto{display:flex}
+  .solo-movil{display:list-item}
+  .menu-btn{display:block}
+  .nav .btn{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-img{max-width:420px;margin:0 auto;transform:none}
+  .grid4{grid-template-columns:1fr 1fr}
+  .dos,.pasos{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .grid4{grid-template-columns:1fr}
+  .fila{grid-template-columns:1fr}
+  .resultado .v{font-size:1.4rem}
+}
+
+@media (max-width:1100px){
+  .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 20px;gap:16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .nav ul.abierto{display:flex}
+  .solo-movil{display:list-item}
+  .menu-btn{display:block}
+  .nav{gap:12px}
+  .nav-ctas{margin-left:auto}
+}
+@media (max-width:620px){.nav-ctas{display:none}}
+</style>
+</head>
+<body>
+
+<div class="franja"></div>
+<header>
+  <div class="wrap nav">
+    <a href="#inicio"><img src="assets/logo-tomza.png" alt="Tomza"></a>
+    <ul id="menu">
+      <li><a href="#" data-abrir-litros>¿Cuánto me alcanza?</a></li>
+      <li><a href="#calcula">Calcula tu gas</a></li>
+      <li><a href="#como">Cómo pedir</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li class="solo-movil"><a href="#negocios">🏢 Negocios</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+    </ul>
+    <div class="nav-ctas"><a class="btn btn-neg" href="#negocios">🏢 Negocios</a><a class="btn btn-rojo" href="#calcula">Pedir gas</a></div>
+    <button class="menu-btn" aria-label="Menú" onclick="document.getElementById('menu').classList.toggle('abierto')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="chip">🏠 Servicio residencial · Querétaro</span>
+      <h1>Gas seguro, <span class="tag"><span>rápido</span></span> y confiable</h1>
+      <p class="lead">Llegamos hasta tu hogar. Pide por WhatsApp, te confirmamos la hora de entrega y recibes tus litros completos.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Pedir por WhatsApp</a>
+        <button class="btn btn-blanco" type="button" data-abrir-litros>💰 ¿Cuántos litros me alcanzan?</button>
+      </div>
+      <p class="tel">¿Tienes un negocio? <a href="#negocios" style="color:#fff;font-size:1rem;text-decoration:underline">Conoce Tomza Negocios →</a><br>O llámanos: <a href="tel:+524424090631">442 409 0631</a> · Atención inmediata</p>
+    </div>
+    <div class="hero-img"><img src="assets/hero-pipa.jpg" alt="Pipa de gas Tomza en un fraccionamiento"></div>
+  </div>
+</section>
+
+<div class="wrap beneficios">
+  <div class="grid4">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Hora confirmada</h3><p>Te decimos cuándo llegamos. Adiós al silbato.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></div><h3>100% seguro</h3><p>Operadores capacitados y equipo certificado.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></div><h3>Litros completos</h3><p>Medidor en ceros frente a ti y ticket en cada carga.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div><h3>Pago fácil</h3><p>Efectivo, tarjeta o transferencia.</p></div>
+  </div>
+</div>
+
+<section class="bloque gris" id="calcula" style="margin-top:60px">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Arma tu pedido en 1 minuto</span>
+      <h2>¿Cuánto gas necesitas?</h2>
+      <p>Calcula cuántos litros le caben a tu tanque y envíanos tu pedido directo por WhatsApp.</p>
+    </div>
+    <div class="dos">
+      <div class="panel">
+        <h3><span class="num">1</span> Calcula tu carga</h3>
+        <p class="sub">Revisa el medidor (porcentaje) de tu tanque estacionario.</p>
+
+        <label for="cap">Capacidad de tu tanque</label>
+        <select id="cap">
+          <option value="120">120 litros</option>
+          <option value="180">180 litros</option>
+          <option value="300" selected>300 litros</option>
+          <option value="500">500 litros</option>
+          <option value="1000">1,000 litros</option>
+        </select>
+
+        <label id="lblNivel">¿Cuánto marca tu medidor ahora?</label>
+        <div class="tanque-esc">
+          <span class="vista">Vista interior</span>
+          <svg viewBox="0 0 340 175" aria-hidden="true">
+            <defs>
+              <clipPath id="clipT"><rect x="34" y="36" width="272" height="96" rx="48"/></clipPath>
+              <linearGradient id="gLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B21E"/><stop offset=".45" stop-color="#F0762B"/><stop offset="1" stop-color="#D9232E"/></linearGradient>
+              <linearGradient id="gCuerpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F1F4F8"/><stop offset="1" stop-color="#D6DCE5"/></linearGradient>
+              <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EDF2"/><stop offset=".5" stop-color="#9AA5B4"/><stop offset="1" stop-color="#5F6B7C"/></linearGradient>
+            </defs>
+            <!-- sombra y patas -->
+            <ellipse cx="170" cy="164" rx="140" ry="7" fill="#000" opacity=".12"/>
+            <path d="M78 126 L68 160 H108 L100 126Z" fill="#8C96A5"/><path d="M240 126 L232 160 H272 L262 126Z" fill="#8C96A5"/>
+            <rect x="62" y="158" width="52" height="5" rx="2" fill="#6B7584"/><rect x="226" y="158" width="52" height="5" rx="2" fill="#6B7584"/>
+            <!-- cuerpo -->
+            <rect x="30" y="32" width="280" height="104" rx="52" fill="url(#gCuerpo)" stroke="#1A3D7C" stroke-width="4"/>
+            <!-- liquido (vista interior) -->
+            <g clip-path="url(#clipT)">
+              <rect x="34" y="36" width="272" height="96" fill="#F3F6FA" opacity=".55"/>
+              <g id="liqG">
+                <g class="ola"><path d="M0 132 V6 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V132Z" fill="url(#gLiq)" opacity=".92"/></g>
+              </g>
+              <!-- marcas internas 20% / 90% -->
+              <line x1="34" x2="306" y1="112.8" y2="112.8" stroke="#D9232E" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/>
+              <line x1="34" x2="306" y1="45.6" y2="45.6" stroke="#1A3D7C" stroke-width="1.5" stroke-dasharray="5 4" opacity=".6"/>
+            </g>
+            <text x="255" y="108" text-anchor="end" font-size="9" font-weight="800" fill="#B01822" stroke="#fff" stroke-width="3" paint-order="stroke">20% · pide ya</text>
+            <text x="255" y="58" text-anchor="end" font-size="9" font-weight="800" fill="#1A3D7C" stroke="#fff" stroke-width="3" paint-order="stroke">90% · máximo</text>
+            <!-- franja de marca -->
+            <rect x="30" y="88" width="280" height="5" fill="#1A3D7C" opacity=".0"/>
+            <!-- domo con medidor -->
+            <rect x="150" y="20" width="40" height="14" rx="4" fill="url(#gMetal)"/>
+            <circle cx="170" cy="18" r="11" fill="#fff" stroke="#1A3D7C" stroke-width="3"/>
+            <line id="miniAguja" x1="170" y1="18" x2="170" y2="10" stroke="#D9232E" stroke-width="2.5" stroke-linecap="round" style="transform-origin:170px 18px;transition:transform .2s"/>
+            <rect x="200" y="24" width="10" height="10" rx="2" fill="url(#gMetal)"/><rect x="118" y="24" width="12" height="10" rx="2" fill="url(#gMetal)"/>
+            <!-- etiqueta -->
+            <text x="70" y="70" font-size="12" font-weight="800" fill="#1A3D7C" stroke="#fff" stroke-width="3" paint-order="stroke" id="capTxt">300 L</text>
+            <text id="pctTanque" x="170" y="92" text-anchor="middle" font-size="26" font-weight="800" fill="#1A3D7C" stroke="#fff" stroke-width="4" paint-order="stroke">20%</text>
+          </svg>
+        </div>
+
+        <div class="medidor">
+          <div class="dial" id="dial" tabindex="0" role="slider" aria-labelledby="lblNivel" aria-valuemin="5" aria-valuemax="85" aria-valuenow="20" aria-valuetext="20 por ciento">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <radialGradient id="gBisel" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C4CCD6"/><stop offset="1" stop-color="#6E7A8A"/></radialGradient>
+                <radialGradient id="gCara" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2F7"/></radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="97" fill="url(#gBisel)"/>
+              <circle cx="100" cy="100" r="86" fill="url(#gCara)" stroke="#1A3D7C" stroke-width="2"/>
+              <g id="zonas"></g>
+              <path id="arcoValor" fill="none" stroke="#1A3D7C" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+              <g id="marcas" font-size="10" font-weight="800" fill="#1A3D7C" text-anchor="middle"></g>
+              <text x="100" y="132" text-anchor="middle" font-size="9" font-weight="800" fill="#5B6478" letter-spacing="1">GAS L.P.</text>
+              <g id="aguja">
+                <path d="M100 100 L96 104 L100 30 L104 104Z" fill="#D9232E"/>
+              </g>
+              <circle cx="100" cy="100" r="11" fill="url(#gBisel)" stroke="#1A3D7C" stroke-width="2"/>
+              <circle cx="100" cy="100" r="3.5" fill="#1A3D7C"/>
+              <text x="100" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="#5B6478">↻ gira la aguja</text>
+            </svg>
+          </div>
+          <div class="med-info">
+            <span class="estado bajo" id="estado">Nivel bajo · pide ya</span>
+            <div class="big" id="pctTxt">20%</div>
+            <p class="nota">Gira la aguja como la ves en el medidor de tu tanque. Se llena hasta 90% por seguridad.</p>
+            <div class="pasos-btn">
+              <button type="button" id="menos" aria-label="Bajar 5%">−</button>
+              <button type="button" id="mas" aria-label="Subir 5%">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resultado">
+          <div><div class="k">Litros a cargar</div><div class="v" id="rLitros">—</div></div>
+          <div><div class="k">Costo estimado</div><div class="v" id="rCosto">—</div></div>
+        </div>
+        <p class="nota" id="notaPrecio"></p>
+        <button type="button" class="btn-litros" data-abrir-litros>💰 Mejor dime cuántos litros alcanzo con mi dinero</button>
+      </div>
+
+      <div class="panel">
+        <h3><span class="num">2</span> Haz tu pedido</h3>
+        <p class="sub">Llena tus datos y te abrimos WhatsApp con el mensaje listo.</p>
+
+        <label for="nombre">Nombre</label>
+        <input id="nombre" placeholder="Ej. Laura Hernández" autocomplete="name">
+
+        <div class="fila">
+          <div>
+            <label for="zona">Zona</label>
+            <select id="zona"></select>
+          </div>
+          <div>
+            <label for="colonia">Calle y número</label>
+            <input id="colonia" placeholder="Ej. Av. Real 123">
+          </div>
+        </div>
+        <div class="zona-ok" id="zonaMsg"></div>
+
+        <label>¿Cuánto quieres cargar?</label>
+        <div class="seg" id="modo">
+          <button type="button" data-m="calc" class="on">Lo calculado</button>
+          <button type="button" data-m="litros">Litros</button>
+          <button type="button" data-m="pesos">Pesos</button>
+        </div>
+        <input id="cantidad" style="margin-top:8px;display:none" type="number" min="1" placeholder="Cantidad">
+
+        <div class="fila">
+          <div>
+            <label for="horario">Horario preferido</label>
+            <select id="horario">
+              <option>Lo antes posible</option>
+              <option>Mañana (8 a 12 h)</option>
+              <option>Mediodía (12 a 15 h)</option>
+              <option>Tarde (15 a 19 h)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pago">Forma de pago</label>
+            <select id="pago">
+              <option>Efectivo</option>
+              <option>Tarjeta</option>
+              <option>Transferencia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-fin">
+          <button class="btn btn-wa" id="enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Enviar pedido por WhatsApp</button>
+          <div class="err" id="err"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="como">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Así de fácil</span>
+      <h2>Tu gas en 3 pasos</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><div class="c">1</div><h3>Escríbenos</h3><p>Por WhatsApp o llamada. Dinos tu zona y cuánto necesitas.</p></div>
+      <div class="paso"><div class="c">2</div><h3>Te confirmamos la hora</h3><p>Recibes un horario de entrega. Sin esperar el silbato.</p></div>
+      <div class="paso"><div class="c">3</div><h3>Recibe y paga</h3><p>Medidor en ceros, carga, ticket y pago como prefieras.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="bloque negocios" id="negocios">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Tomza Negocios</span>
+      <h2>Tu negocio nunca se queda sin gas</h2>
+      <p>No somos solo la pipa que pasa. Somos tu proveedor de gas: llenados programados, factura y un ejecutivo que conoce tu consumo.</p>
+    </div>
+    <div class="giros">
+      <span>🍽️ Restaurantes y fondas</span><span>🌮 Taquerías</span><span>🫓 Tortillerías</span><span>🧺 Lavanderías</span><span>🏨 Hoteles</span><span>🏢 Condominios</span><span>🏭 Industria ligera</span>
+    </div>
+
+    <div class="dif">
+      <div class="item"><div class="ic">📅</div><h3>Llenado programado</h3><p>Calculamos tu consumo y llegamos antes de que te quedes sin gas. Tú no tienes que estar pidiendo.</p></div>
+      <div class="item"><div class="ic">⚡</div><h3>Prioridad de entrega</h3><p>Si se te acaba en plena operación, tu pedido pasa al frente de la ruta.</p></div>
+      <div class="item"><div class="ic">🧾</div><h3>Factura en cada carga</h3><p>CFDI con tus datos fiscales, sin perseguir a nadie al final del mes.</p></div>
+      <div class="item"><div class="ic">👤</div><h3>Ejecutivo dedicado</h3><p>Un solo contacto por WhatsApp que conoce tu negocio, tu tanque y tus horarios.</p></div>
+      <div class="item"><div class="ic">📊</div><h3>Reporte de consumo</h3><p>Cada mes recibes cuántos litros usaste y cuánto gastaste, para controlar tus costos.</p></div>
+      <div class="item"><div class="ic">🛡️</div><h3>Revisión de seguridad</h3><p>Revisamos tu instalación y te avisamos si algo necesita atención, para operar tranquilo y cumplir con Protección Civil.</p></div>
+    </div>
+
+    <div class="comparativa">
+      <table>
+        <thead><tr><th></th><th>Pipa tradicional</th><th>Tomza Negocios</th></tr></thead>
+        <tbody>
+          <tr><td>Cuándo llega</td><td>Cuando pasa por tu calle</td><td>Fecha y hora programadas</td></tr>
+          <tr><td>Si se acaba el gas</td><td>Esperas tu turno</td><td>Entrega prioritaria</td></tr>
+          <tr><td>Facturación</td><td>Hay que pedirla cada vez</td><td>Factura automática en cada carga</td></tr>
+          <tr><td>Contacto</td><td>El operador que toque</td><td>Un ejecutivo que conoce tu cuenta</td></tr>
+          <tr><td>Control de gasto</td><td>Juntar tickets</td><td>Reporte mensual de consumo</td></tr>
+          <tr><td>Precio</td><td>Precio máximo oficial</td><td>Precio máximo oficial, sin cargos extra</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="neg-form">
+      <div>
+        <h3>Pide tu cotización y tu plan de llenado</h3>
+        <ul class="lista">
+          <li>✅ Respuesta por WhatsApp el mismo día</li>
+          <li>✅ Te proponemos la frecuencia según tu consumo</li>
+          <li>✅ Sin contrato forzoso</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="fila">
+          <div><label for="nNeg" style="margin-top:0">Nombre del negocio</label><input id="nNeg" placeholder="Ej. Taquería El Güero"></div>
+          <div><label for="nCont" style="margin-top:0">Tu nombre</label><input id="nCont" placeholder="Ej. Roberto Pérez"></div>
+        </div>
+        <div class="fila">
+          <div><label for="nGiro">Giro</label>
+            <select id="nGiro"><option>Restaurante / fonda</option><option>Taquería</option><option>Tortillería</option><option>Lavandería</option><option>Hotel</option><option>Condominio</option><option>Industria / taller</option><option>Otro</option></select></div>
+          <div><label for="nZona">Zona</label><select id="nZona"></select></div>
+        </div>
+        <div class="fila">
+          <div><label for="nTanque">Tanque(s) en total</label>
+            <select id="nTanque"><option>300 L</option><option>500 L</option><option>1,000 L</option><option>2,000 L</option><option>5,000 L o más</option><option>No sé</option></select></div>
+          <div><label for="nFrec">¿Cada cuándo llenas?</label>
+            <select id="nFrec"><option value="4">Cada semana</option><option value="2">Cada 15 días</option><option value="1" selected>Cada mes</option><option value="0">No sé</option></select></div>
+        </div>
+        <label><input type="checkbox" id="nFact" checked style="width:auto;margin-right:8px;vertical-align:middle">Necesito factura</label>
+        <div class="consumo-res" id="nRes"></div>
+        <button class="btn btn-rojo" id="nEnviar" style="width:100%;margin-top:16px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Solicitar cotización</button>
+        <div class="err" id="nErr"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque gris" id="seguridad">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Tu familia primero</span>
+      <h2>Consejos de seguridad</h2>
+      <p>Lo que todo hogar con gas LP debe saber.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="on" data-t="t1">Detectar una fuga</button>
+      <button data-t="t2">Al recibir la pipa</button>
+      <button data-t="t3">En invierno</button>
+    </div>
+    <div class="tab-body on" id="t1">
+      <ul>
+        <li><span><b>Olor a huevo podrido:</b> el gas LP tiene un aroma añadido para que lo detectes rápido.</span></li>
+        <li><span><b>Prueba con agua y jabón:</b> úntala en conexiones; si salen burbujas, hay fuga.</span></li>
+        <li><span><b>No enciendas nada:</b> ni luces, ni cerillos, ni aparatos eléctricos.</span></li>
+        <li><span><b>Ventila y cierra la llave</b> del tanque, sal de casa y pide ayuda.</span></li>
+      </ul>
+      <div class="alerta">🚨 En caso de fuga grave, llama al <b>911</b> desde fuera de tu casa.</div>
+    </div>
+    <div class="tab-body" id="t2">
+      <ul>
+        <li><span><b>Verifica el medidor en ceros</b> antes de que empiece la carga.</span></li>
+        <li><span><b>Pide tu ticket</b> impreso con los litros cargados.</span></li>
+        <li><span><b>Despeja el acceso</b> al tanque y mantén a niños y mascotas lejos.</span></li>
+        <li><span><b>Revisa que el tanque no pase de 90%</b> de llenado.</span></li>
+      </ul>
+    </div>
+    <div class="tab-body" id="t3">
+      <ul>
+        <li><span><b>Pide cuando marque 20%:</b> en frío el consumo del boiler sube mucho.</span></li>
+        <li><span><b>Nunca uses el calentador o la estufa para calentar</b> espacios cerrados.</span></li>
+        <li><span><b>Ventila</b> cuando uses calentadores de gas dentro de casa.</span></li>
+        <li><span><b>Revisa mangueras y reguladores:</b> el frío reseca el hule.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="faq">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Resolvemos tus dudas</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿En qué zonas entregan?</summary><p>Entregamos en Centro, Juriquilla, Jurica, El Refugio, Zibatá, Milenio III, Álamos, Corregidora, El Pueblito y El Marqués. Si tu colonia no aparece, escríbenos y te confirmamos.</p></details>
+      <details><summary>¿Cuál es el precio del gas?</summary><p>El gas LP tiene un precio máximo que publica cada semana la Comisión Nacional de Energía. Siempre te cobramos dentro de ese precio oficial y te lo confirmamos al hacer tu pedido.</p></details>
+      <details><summary>¿Hay un mínimo de compra?</summary><p>Escríbenos con los litros o el monto que necesitas y te confirmamos.</p></details>
+      <details><summary>¿Puedo pagar con tarjeta?</summary><p>Sí, aceptamos efectivo, tarjeta y transferencia. Indícalo en tu pedido para que el operador lleve la terminal.</p></details>
+      <details><summary>¿Atienden negocios y condominios?</summary><p>Sí. Programamos llenados recurrentes para restaurantes, negocios y administraciones de condominio, con factura.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <h2>Haz tu pedido hoy</h2>
+    <p>Atención inmediata en Querétaro</p>
+    <a class="num-grande" href="tel:+524424090631">📞 442 409 0631</a><br>
+    <a class="btn btn-wa" id="finalWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Escríbenos por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-tomza.png" alt="Tomza">
+    <div>Servicio para la distribución de gas L.P. · Querétaro, Qro.<br>Pedidos: 442 409 0631</div>
+  </div>
+</footer>
+<div class="franja"></div>
+
+
+<div class="modal" id="modalLitros" role="dialog" aria-modal="true" aria-labelledby="mlTit">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="mlTit">¿Cuántos litros me alcanzan?</h3>
+      <p>El precio del gas cambia, así que escribe el precio por litro de hoy y lo que quieres gastar.</p>
+      <button class="cerrar" type="button" aria-label="Cerrar" data-cerrar>×</button>
+    </div>
+    <div class="modal-body">
+      <label for="mlPrecio" style="margin-top:0">Precio por litro hoy</label>
+      <div class="precio-hoy">
+        <span id="mlVig">Pesos por litro</span>
+        <input type="number" id="mlPrecio" step="0.01" min="1" inputmode="decimal">
+      </div>
+      <p class="nota">Si no lo sabes, déjalo así: te confirmamos el precio exacto en WhatsApp.</p>
+
+      <label>¿Cuánto quieres gastar?</label>
+      <div class="chips" id="mlChips">
+        <button type="button" data-v="300">$300</button>
+        <button type="button" data-v="500" class="on">$500</button>
+        <button type="button" data-v="1000">$1,000</button>
+        <button type="button" data-v="1500">$1,500</button>
+        <button type="button" data-v="2000">$2,000</button>
+      </div>
+      <div class="monto-input"><b>$</b><input type="number" id="mlMonto" min="1" step="10" value="500" inputmode="numeric" aria-label="Monto en pesos"></div>
+
+      <div class="res-litros">
+        <div class="k">Te alcanza para</div>
+        <div class="v" id="mlLitros">—</div>
+        <div class="s" id="mlDetalle"></div>
+      </div>
+
+      <button class="btn btn-wa" id="mlPedir" type="button" style="width:100%;margin-top:16px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Pedir estos litros</button>
+    </div>
+  </div>
+</div>
+
+<a class="flotante" id="flotWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg></a>
+
+<script>
+/* ====== CONFIGURACIÓN: edita aquí ====== */
+const CONFIG = {
+  whatsapp: "524424090631",          // 52 + número a 10 dígitos
+  precioLitro: 11.24,                // Actualizar cada semana con el precio vigente
+  vigencia: "precio de referencia",  // Ej. "semana del 20 al 26 de diciembre"
+  zonas: ["Centro","Juriquilla","Jurica","El Refugio","Zibatá","Milenio III","Álamos","Corregidora / El Pueblito","El Marqués","Otra zona"]
+};
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+const mxn = n => n.toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+const waLink = txt => "https://wa.me/" + CONFIG.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
+
+["heroWa","finalWa","flotWa"].forEach(id => $(id).href = waLink("Hola, quiero pedir gas 🙌"));
+
+// Zonas
+CONFIG.zonas.forEach(z => { const o=document.createElement("option"); o.textContent=z; $("zona").appendChild(o); });
+const ph=document.createElement("option"); ph.textContent="Elige tu zona"; ph.value=""; ph.selected=true; ph.disabled=true; $("zona").prepend(ph);
+$("zona").addEventListener("change", e => {
+  const m=$("zonaMsg");
+  if(e.target.value==="Otra zona"){ m.className="zona-ok no"; m.textContent="Escríbenos tu colonia y te confirmamos si llegamos."; }
+  else { m.className="zona-ok si"; m.textContent="✓ Sí entregamos en " + e.target.value; }
+});
+
+// Calculadora con tanque y medidor tipo válvula
+let litrosCalc = 0, nivel = 20;
+const A0=-130, A1=130, MIN=5, MAX=85;            // ángulo del dial y rango
+const pol=(r,a)=>{const d=a*Math.PI/180;return [100+r*Math.sin(d),100-r*Math.cos(d)]};
+const arc=(r,a,b)=>{const [x0,y0]=pol(r,a),[x1,y1]=pol(r,b);return `M${x0} ${y0} A${r} ${r} 0 ${b-a>180?1:0} 1 ${x1} ${y1}`};
+const ang=p=>A0+(A1-A0)*p/100;
+// zonas de color y marcas
+(()=>{
+  const z=[[0,20,"#D9232E"],[20,30,"#F5B21E"],[30,90,"#2BAA5E"],[90,100,"#1A3D7C"]];
+  $("zonas").innerHTML=z.map(([a,b,c])=>`<path d="${arc(76,ang(a),ang(b))}" stroke="${c}" stroke-width="10" fill="none"/>`).join("");
+  let m="";
+  for(let p=0;p<=100;p+=5){
+    const [x0,y0]=pol(p%10?68:64,ang(p)),[x1,y1]=pol(71,ang(p));
+    m+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#1A3D7C" stroke-width="${p%10?1:2}"/>`;
+    if(p%20===0){const [tx,ty]=pol(52,ang(p));m+=`<text x="${tx}" y="${ty+3.5}">${p}</text>`;}
+  }
+  $("marcas").innerHTML=m;
+})();
+function setNivel(v){
+  nivel=Math.max(MIN,Math.min(MAX,Math.round(v)));
+  calcular();
+}
+function calcular(){
+  const cap=+$("cap").value, niv=nivel;
+  litrosCalc = Math.max(0, Math.round(cap*(0.9 - niv/100)));
+  const a=ang(niv);
+  $("aguja").style.transform=`rotate(${a}deg)`;
+  $("arcoValor").setAttribute("d",arc(84,A0,a));
+  $("miniAguja").style.transform=`rotate(${a}deg)`;
+  $("liqG").style.transform=`translateY(${132-96*niv/100-6}px)`;
+  $("pctTanque").textContent=niv+"%";
+  $("capTxt").textContent=cap.toLocaleString("es-MX")+" L";
+  $("pctTxt").textContent = niv + "%";
+  const est=$("estado");
+  if(niv<=20){est.className="estado bajo";est.textContent="Nivel bajo · pide ya";}
+  else if(niv<=30){est.className="estado medio";est.textContent="Te queda poco";}
+  else{est.className="estado ok";est.textContent="Nivel bien";}
+  const d=$("dial"); d.setAttribute("aria-valuenow",niv); d.setAttribute("aria-valuetext",niv+" por ciento");
+  $("rLitros").textContent = litrosCalc + " L";
+  $("rCosto").textContent = mxn(litrosCalc*CONFIG.precioLitro);
+  $("notaPrecio").textContent = "Estimado con $" + CONFIG.precioLitro.toFixed(2) + " por litro (" + CONFIG.vigencia + "). El precio final se confirma al hacer tu pedido.";
+}
+// arrastrar la aguja
+(()=>{
+  const d=$("dial"); let on=false;
+  const mover=e=>{
+    const r=d.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2);
+    let a=Math.atan2(x,-y)*180/Math.PI;
+    if(a<A0) a = a<-180+ (180+A0)/2 ? A1 : A0;   // zona muerta inferior
+    a=Math.max(A0,Math.min(A1,a));
+    setNivel((a-A0)/(A1-A0)*100);
+  };
+  d.addEventListener("pointerdown",e=>{on=true;d.classList.add("arrastrando");d.setPointerCapture(e.pointerId);mover(e);});
+  d.addEventListener("pointermove",e=>{if(on)mover(e);});
+  const fin=()=>{on=false;d.classList.remove("arrastrando");};
+  d.addEventListener("pointerup",fin); d.addEventListener("pointercancel",fin);
+  d.addEventListener("keydown",e=>{
+    if(["ArrowRight","ArrowUp"].includes(e.key)){setNivel(nivel+1);e.preventDefault();}
+    if(["ArrowLeft","ArrowDown"].includes(e.key)){setNivel(nivel-1);e.preventDefault();}
+  });
+  $("mas").addEventListener("click",()=>setNivel(nivel+5));
+  $("menos").addEventListener("click",()=>setNivel(nivel-5));
+})();
+$("cap").addEventListener("change", calcular);
+calcular();
+
+// Modo de cantidad
+let modo="calc";
+document.querySelectorAll("#modo button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#modo button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); modo=b.dataset.m;
+  const c=$("cantidad");
+  c.style.display = modo==="calc" ? "none" : "block";
+  c.placeholder = modo==="litros" ? "¿Cuántos litros?" : "¿Cuántos pesos?";
+  c.value=""; if(modo!=="calc") c.focus();
+}));
+
+// Enviar
+$("enviar").addEventListener("click", () => {
+  const nombre=$("nombre").value.trim(), zona=$("zona").value, dir=$("colonia").value.trim();
+  if(!nombre||!zona||!dir){ $("err").textContent="Completa nombre, zona y dirección para enviar tu pedido."; return; }
+  let cant;
+  if(modo==="calc") cant = litrosCalc + " litros (tanque de " + $("cap").value + " L al " + nivel + "%)";
+  else {
+    const v=+$("cantidad").value;
+    if(!v){ $("err").textContent="Escribe la cantidad que quieres cargar."; return; }
+    cant = modo==="litros" ? v + " litros" : mxn(v) + " de gas";
+  }
+  $("err").textContent="";
+  const msg = "¡Hola Tomza! Quiero hacer un pedido de gas 🚚\n\n" +
+    "👤 Nombre: " + nombre + "\n" +
+    "📍 Zona: " + zona + "\n" +
+    "🏠 Dirección: " + dir + "\n" +
+    "⛽ Cantidad: " + cant + "\n" +
+    "🕒 Horario: " + $("horario").value + "\n" +
+    "💳 Pago: " + $("pago").value;
+  window.open(waLink(msg), "_blank", "noopener");
+});
+
+
+// ===== Ventana: litros según precio =====
+const ml = $("modalLitros");
+$("mlPrecio").value = CONFIG.precioLitro.toFixed(2);
+$("mlVig").textContent = "Pesos por litro";
+function calcLitros(){
+  const p = parseFloat($("mlPrecio").value), m = parseFloat($("mlMonto").value);
+  if(!(p>0) || !(m>0)){ $("mlLitros").textContent="—"; $("mlDetalle").textContent="Escribe un precio y un monto válidos"; return; }
+  const l = m/p;
+  $("mlLitros").textContent = l.toLocaleString("es-MX",{maximumFractionDigits:1}) + " L";
+  $("mlDetalle").textContent = mxn(m) + " ÷ $" + p.toFixed(2) + " por litro";
+  document.querySelectorAll("#mlChips button").forEach(b=>b.classList.toggle("on", +b.dataset.v===m));
+}
+function abrirLitros(e){ if(e) e.preventDefault(); ml.classList.add("on"); document.body.style.overflow="hidden"; $("menu").classList.remove("abierto"); calcLitros(); setTimeout(()=>$("mlMonto").focus(),50); }
+function cerrarLitros(){ ml.classList.remove("on"); document.body.style.overflow=""; }
+document.querySelectorAll("[data-abrir-litros]").forEach(b=>b.addEventListener("click",abrirLitros));
+ml.addEventListener("click", e=>{ if(e.target===ml || e.target.hasAttribute("data-cerrar")) cerrarLitros(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrarLitros(); });
+document.querySelectorAll("#mlChips button").forEach(b=>b.addEventListener("click",()=>{ $("mlMonto").value=b.dataset.v; calcLitros(); }));
+$("mlMonto").addEventListener("input",calcLitros);
+$("mlPrecio").addEventListener("input",()=>{
+  const p=parseFloat($("mlPrecio").value);
+  if(p>0){ CONFIG.precioLitro=p; CONFIG.vigencia="precio que escribiste"; calcular(); }
+  calcLitros();
+});
+$("mlPedir").addEventListener("click",()=>{
+  const p=parseFloat($("mlPrecio").value), m=parseFloat($("mlMonto").value);
+  if(!(p>0)||!(m>0)) return;
+  const l=(m/p).toLocaleString("es-MX",{maximumFractionDigits:1});
+  window.open(waLink("¡Hola Tomza! Quiero pedir " + mxn(m) + " de gas (aprox. " + l + " litros a $" + p.toFixed(2) + " por litro). ¿Me confirman el precio de hoy y la hora de entrega? 🚚"),"_blank","noopener");
+});
+
+
+// ===== Negocios =====
+CONFIG.zonas.forEach(z=>{const o=document.createElement("option");o.textContent=z;$("nZona").appendChild(o);});
+function consumoNeg(){
+  const tq=$("nTanque").value, f=+$("nFrec").value, cap=parseFloat(tq.replace(/,/g,""));
+  if(!f || isNaN(cap)){ $("nRes").textContent="📊 Con tus datos te calculamos el consumo y la frecuencia ideal."; return null; }
+  const litros=Math.round(cap*0.7*f); // ~70% del tanque por llenado
+  $("nRes").textContent="📊 Consumo estimado: ~" + litros.toLocaleString("es-MX") + " L al mes (" + mxn(litros*CONFIG.precioLitro) + " aprox.)";
+  return litros;
+}
+["nTanque","nFrec"].forEach(id=>$(id).addEventListener("change",consumoNeg)); consumoNeg();
+$("nEnviar").addEventListener("click",()=>{
+  const neg=$("nNeg").value.trim(), cont=$("nCont").value.trim();
+  if(!neg||!cont){ $("nErr").textContent="Escribe el nombre del negocio y tu nombre."; return; }
+  $("nErr").textContent="";
+  const l=consumoNeg();
+  const msg="¡Hola Tomza Negocios! Quiero una cotización 🏢\n\n"+
+    "🏪 Negocio: "+neg+"\n👤 Contacto: "+cont+"\n🍽️ Giro: "+$("nGiro").value+"\n📍 Zona: "+$("nZona").value+
+    "\n🛢️ Tanque: "+$("nTanque").value+"\n🔁 Frecuencia: "+$("nFrec").selectedOptions[0].text+
+    (l?"\n📊 Consumo aprox.: "+l.toLocaleString("es-MX")+" L/mes":"")+
+    "\n🧾 Factura: "+($("nFact").checked?"Sí":"No");
+  window.open(waLink(msg),"_blank","noopener");
+});
+
+// Tabs
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".tab-body").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); $(b.dataset.t).classList.add("on");
+}));
+
+// Cerrar menú móvil al navegar
+document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>$("menu").classList.remove("abierto")));
+</script>
+</body>
+</html>
