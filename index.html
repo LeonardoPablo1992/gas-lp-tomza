@@ -323,7 +323,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   <div class="wrap nav">
     <a href="#inicio"><img src="assets/logo-tomza.png" alt="TOMZA"></a>
     <ul id="menu">
-      <li><a href="#" data-abrir-litros>¿Cuánto me alcanza?</a></li>
+      <li><a href="#" data-abrir-litros>Mi dinero en litros</a></li>
       <li><a href="#calcula">Calcula tu gas</a></li>
       <li><a href="#como">Cómo pedir</a></li>
       <li><a href="#seguridad">Seguridad</a></li>
@@ -345,7 +345,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
       <p class="lead">Llegamos hasta tu hogar. Pide por WhatsApp, te confirmamos la hora de entrega y recibes tus litros completos.</p>
       <div class="ctas">
         <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Pedir por WhatsApp</a>
-        <button class="btn btn-blanco" type="button" data-abrir-litros>💰 ¿Cuántos litros me alcanzan?</button>
+        <button class="btn btn-blanco" type="button" data-abrir-litros>💰 ¿Cuánto me rinde mi dinero?</button>
       </div>
       <p class="tel">¿Tienes un negocio? <a href="#negocios" style="color:var(--amarillo);font-size:1rem;text-decoration:underline">Conoce TOMZA Negocios →</a><br>O llámanos: <a href="tel:+524424090631">442 409 0631</a> · Atención inmediata</p>
     </div>
@@ -462,7 +462,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
         </div>
         <p class="nota" id="notaPrecio"></p>
         <div class="aviso-precio" role="note"><span class="av-ic">⚠️</span><span><b>Precios sujetos a cambio.</b> El precio máximo del gas LP lo fija la Comisión Nacional de Energía (CNE, antes Comisión Reguladora de Energía) y se actualiza cada semana. Los montos mostrados son estimados; el precio final se confirma al hacer tu pedido.</span></div>
-        <button type="button" class="btn-litros" data-abrir-litros>💰 Mejor dime cuántos litros alcanzo con mi dinero</button>
+        <button type="button" class="btn-litros" data-abrir-litros>💰 Calcular mi dinero en litros</button>
       </div>
 
       <div class="panel">
@@ -705,7 +705,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 <div class="modal" id="modalLitros" role="dialog" aria-modal="true" aria-labelledby="mlTit">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="mlTit">¿Cuántos litros me alcanzan?</h3>
+      <h3 id="mlTit">¿Cuánto me rinde mi dinero?</h3>
       <p>El precio del gas cambia, así que escribe el precio por litro de hoy y lo que quieres gastar.</p>
       <button class="cerrar" type="button" aria-label="Cerrar" data-cerrar>×</button>
     </div>
@@ -728,7 +728,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
       <div class="monto-input"><b>$</b><input type="number" id="mlMonto" min="1" step="10" value="500" inputmode="numeric" aria-label="Monto en pesos"></div>
 
       <div class="res-litros">
-        <div class="k">Te alcanza para</div>
+        <div class="k">Tu dinero rinde</div>
         <div class="v" id="mlLitros">—</div>
         <div class="s" id="mlDetalle"></div>
       </div>
