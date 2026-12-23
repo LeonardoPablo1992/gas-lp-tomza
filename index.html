@@ -171,6 +171,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 .aliadas span{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .aliadas-logos{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .aliadas-logos img{height:56px;width:auto;background:#fff;border-radius:10px;padding:6px 10px;object-fit:contain}
+.aliadas-logos img.sin-fondo{background:none;padding:0;border-radius:0;height:60px}
 @media (max-width:620px){footer .wrap{flex-direction:column;align-items:flex-start}.aliadas-logos img{height:48px}}
 
 .flotante{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pulso 2.4s infinite}
@@ -684,10 +685,9 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     <img src="assets/logo-tomza.png" alt="TOMZA">
     <div>Servicio para la distribución de gas L.P. · Querétaro, Qro.<br>Pedidos: 442 409 0631</div>
     <div class="aliadas">
-      <span>Marcas aliadas</span>
       <div class="aliadas-logos">
         <img src="assets/logo-figra-gas.jpg" alt="Figra Gas" loading="lazy">
-        <img src="assets/logo-gas-conin.jpg" alt="Gas Conin · El gas que rinde más" loading="lazy">
+        <img class="sin-fondo" src="assets/logo-gas-conin.png" alt="Gas Conin · El gas que rinde más" loading="lazy">
       </div>
     </div>
   </div>
