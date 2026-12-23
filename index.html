@@ -77,7 +77,9 @@ section.bloque{padding:78px 0}
 
 /* Calculadora + pedido */
 .gris{background:var(--gris)}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.dos>*,.panel,.fila>*,.neg-form>*{min-width:0}
+html,body{overflow-x:hidden}
 .panel{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(15,42,92,.08)}
 .panel h3{font-size:1.25rem;font-weight:800;color:var(--azul);margin-bottom:4px;display:flex;align-items:center;gap:10px}
 .panel h3 .num{width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:.9rem}
@@ -85,7 +87,7 @@ section.bloque{padding:78px 0}
 label{display:block;font-weight:700;font-size:.86rem;color:var(--azul);margin:14px 0 6px}
 input,select,textarea{width:100%;font-family:inherit;font-size:1rem;padding:12px 14px;border:2px solid #DDE2EC;border-radius:12px;background:#fff;color:var(--texto);transition:border-color .15s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-cl)}
-.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .seg{display:flex;background:var(--gris);border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-family:inherit;font-weight:700;color:var(--muted);cursor:pointer;font-size:.9rem}
 .seg button.on{background:#fff;color:var(--azul);box-shadow:0 2px 8px rgba(15,42,92,.12)}
@@ -288,6 +290,24 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   .nav-ctas{margin-left:auto}
 }
 @media (max-width:620px){.nav-ctas{display:none}}
+
+/* Ajustes responsivos calculadora */
+.tanque-esc{max-width:560px;margin-left:auto;margin-right:auto}
+.medidor{max-width:560px;margin-left:auto;margin-right:auto}
+@media (min-width:901px){.dos>.panel:nth-child(2){position:sticky;top:92px}}
+.hor-hint{display:none;font-size:.75rem;font-weight:700;color:var(--muted);margin-left:6px}
+.horarios{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.horarios.fin{mask-image:none;-webkit-mask-image:none}
+@media (max-width:620px){
+  .panel{padding:22px 18px}
+  .seg button{font-size:.82rem;padding:10px 6px}
+  .hor-hint{display:inline}
+  .resultado{padding:16px;gap:6px}
+  .resultado .k{font-size:.7rem}
+  .flotante{width:54px;height:54px;right:14px;bottom:14px}
+  .flotante svg{width:30px;height:30px}
+  .form-fin{padding-right:0}
+}
 </style>
 </head>
 <body>
@@ -466,7 +486,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
         </div>
         <input id="cantidad" style="margin-top:8px;display:none" type="number" min="1" placeholder="Cantidad">
 
-        <label id="lblHorario">Horario de entrega</label>
+        <label id="lblHorario">Horario de entrega <span class="hor-hint">desliza →</span></label>
         <div class="horarios" id="horarios" role="radiogroup" aria-labelledby="lblHorario"></div>
 
         <label for="pago">Forma de pago</label>
@@ -818,6 +838,7 @@ let horarioSel="";
   const h=$("horarios"); let html="";
   for(let i=8;i<19;i++){ const s=i+":00 – "+(i+1)+":00"; html+=`<button type="button" role="radio" aria-checked="false" data-h="${s}">${s}</button>`; }
   h.innerHTML=html;
+  h.addEventListener("scroll",()=>h.classList.toggle("fin",h.scrollLeft+h.clientWidth>=h.scrollWidth-4));
   h.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
     h.querySelectorAll("button").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false");});
     b.classList.add("on"); b.setAttribute("aria-checked","true"); horarioSel=b.dataset.h;
