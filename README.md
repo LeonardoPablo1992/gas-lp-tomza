@@ -22,4 +22,14 @@ const CONFIG = {
 ```
 
 ## Publicación
-Se publica con GitHub Pages desde la rama `main`, carpeta raíz.
+Se publica con GitHub Pages desde la rama `main`, carpeta raíz, en el dominio **www.gaslpadomicilio.com** (archivo `CNAME`).
+
+DNS del dominio:
+
+| Tipo | Nombre | Valor |
+|---|---|---|
+| CNAME | www | leonardopablo1992.github.io |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
