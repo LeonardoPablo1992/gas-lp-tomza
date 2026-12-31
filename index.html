@@ -444,6 +444,23 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 .tab-panel{display:none}
 .tab-panel.on{display:block;animation:fade .3s}
 #tp-inicio .beneficios{margin-top:-34px}
+
+/* ===== Consumo por personas / carga anterior ===== */
+.sub-bloque{margin-top:18px;padding-top:16px;border-top:2px dashed #E3E8F0}
+.sb-tit{font-weight:800;color:var(--azul);font-size:.95rem}
+.sb-tit span{font-weight:600;color:var(--muted);font-size:.78rem}
+.seg-mini{margin-top:2px}.seg-mini button{padding:7px 6px;font-size:.8rem}
+.agregar{background:#E7F8EE;color:#11733A;border-radius:12px;padding:10px 12px;font-weight:800;font-size:.9rem;margin:8px 0 2px}
+.agregar.lleno{background:#FDECEC;color:var(--rojo-osc)}
+.afinar{display:flex!important;gap:10px;align-items:flex-start;background:var(--gris);border-radius:12px;padding:12px;margin:4px 0 6px!important;cursor:pointer}
+.afinar input{width:20px;height:20px;margin-top:2px;accent-color:var(--rojo);flex:none}
+.afinar b{display:block;color:var(--azul)}.afinar small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+.aparatos.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.metodo{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:800;margin-bottom:8px}
+.comparar{font-size:.82rem;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.45}
+.comparar:empty{display:none}
+.advertencia{background:#FFF4E0;color:#7A4300;border-left:6px solid var(--amarillo);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.82rem;line-height:1.45}
+.advertencia b{display:block;color:#B01822;font-size:.9rem;margin-bottom:3px;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -474,32 +491,53 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     <div class="titulo">
       <span class="eyebrow">Calculadora de consumo</span>
       <h2>¿Cuánto gas ocupa mi casa?</h2>
-      <p>Dinos cómo está tu tanque, cuánto vas a cargar y qué aparatos usas. Te decimos cuánto te dura la carga y cuándo te toca recargar.</p>
+      <p>Dinos cuántas personas viven en tu casa, cómo está tu tanque y cuánto vas a cargar. Te decimos cuánto te dura y cuándo te toca recargar.</p>
     </div>
 
     <div class="cons-grid">
       <div class="panel">
-        <h3><span class="num">1</span> Tu tanque y tu recarga</h3>
+        <h3><span class="num">1</span> Tu hogar y tu tanque</h3>
+        <label for="cPers">¿Cuántas personas viven en tu casa? <b id="cPersTxt">4</b></label>
+        <input type="range" id="cPers" min="1" max="12" step="1" value="4">
         <div class="fila">
           <div><label for="cCap">Capacidad del tanque</label>
             <select id="cCap"><option value="120">120 L</option><option value="180">180 L</option><option value="300" selected>300 L</option><option value="500">500 L</option><option value="1000">1,000 L</option></select></div>
           <div><label for="cPrecio">Precio por litro</label>
             <div class="monto-input"><b>$</b><input type="number" id="cPrecio" step="0.01" min="1" inputmode="decimal"></div></div>
         </div>
-        <label for="cNivel">% del medidor antes de recargar: <b id="cNivelTxt">20%</b></label>
+        <label for="cNivel">¿Cuánto marca tu medidor hoy? <b id="cNivelTxt">20%</b></label>
         <input type="range" id="cNivel" min="5" max="85" step="1" value="20">
-        <label for="cPesos">¿Cuánto vas a cargar? (pesos)</label>
-        <div class="monto-input"><b>$</b><input type="number" id="cPesos" min="0" step="50" value="1000" inputmode="numeric"></div>
-        <div class="chips" id="cChips"><button type="button" data-v="500">$500</button><button type="button" data-v="1000" class="on">$1,000</button><button type="button" data-v="1500">$1,500</button><button type="button" data-v="2000">$2,000</button><button type="button" data-v="lleno">Llenar</button></div>
-        <div class="carga-res">
-          <div><span class="k">Litros que cargas</span><span class="v" id="cLitros">—</span></div>
-          <div><span class="k">Tu tanque queda en</span><span class="v" id="cDespues">—</span></div>
+
+        <div class="sub-bloque">
+          <p class="sb-tit">🧾 Tu carga anterior <span>(opcional, mejora el cálculo)</span></p>
+          <div class="seg seg-mini" id="cAntUnidad" style="margin-top:10px"><button type="button" data-u="pesos" class="on">En pesos</button><button type="button" data-u="litros">En litros</button></div>
+          <div class="fila">
+            <div><label for="cAntMonto">¿Cuánto cargaste?</label>
+              <input type="number" id="cAntMonto" min="0" step="10" placeholder="Ej. 1000" inputmode="decimal"></div>
+            <div><label for="cAntDias">¿Días que te duró?</label>
+              <input type="number" id="cAntDias" min="1" step="1" placeholder="Ej. 40" inputmode="numeric"></div>
+          </div>
+          <p class="nota">Cuenta los días desde tu carga anterior hasta hoy.</p>
         </div>
-        <div class="cons-aviso" id="cAviso"></div>
+
+        <div class="sub-bloque">
+          <p class="sb-tit">⛽ Tu próxima carga</p>
+          <div class="agregar" id="cAgregar"></div>
+          <label for="cPesos">¿Cuánto vas a cargar? (pesos)</label>
+          <div class="monto-input"><b>$</b><input type="number" id="cPesos" min="0" step="50" value="1000" inputmode="numeric"></div>
+          <div class="chips" id="cChips"><button type="button" data-v="500">$500</button><button type="button" data-v="1000" class="on">$1,000</button><button type="button" data-v="1500">$1,500</button><button type="button" data-v="2000">$2,000</button><button type="button" data-v="lleno">Llenar</button></div>
+          <div class="carga-res">
+            <div><span class="k">Litros que cargas</span><span class="v" id="cLitros">—</span></div>
+            <div><span class="k">Tu tanque queda en</span><span class="v" id="cDespues">—</span></div>
+          </div>
+          <div class="cons-aviso" id="cAviso"></div>
+        </div>
       </div>
 
       <div class="panel">
         <h3><span class="num">2</span> Tus aparatos de gas</h3>
+        <label class="afinar"><input type="checkbox" id="cAfinar"> <span><b>Afinar por mis aparatos</b><small>Si no lo activas, calculamos con el número de personas.</small></span></label>
+        <div id="cAparatos" class="aparatos off">
         <div class="aparato on" data-ap="estufa">
           <label class="ap-head"><input type="checkbox" id="aEstufa" checked><span>🍳 Estufa y horno</span><em id="eEstufa"></em></label>
           <div class="ap-body">
@@ -513,7 +551,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
             <label for="aTipo">Tipo de calentador</label>
             <select id="aTipo"><option value="paso">Calentador de paso (instantáneo)</option><option value="deposito">Boiler de depósito</option><option value="solar">Solar con respaldo de gas</option></select>
             <label class="chk" id="wPiloto"><input type="checkbox" id="aPiloto" checked> El piloto queda encendido todo el día</label>
-            <label>Personas que se bañan al día: <b id="vPers">4</b></label><input type="range" id="aPers" min="1" max="10" step="1" value="4">
+            <label>Personas que se bañan al día: <b id="vPers">4</b></label><input type="range" id="aPers" min="1" max="12" step="1" value="4">
             <label>Minutos de regadera por persona: <b id="vMin">8</b></label><input type="range" id="aMin" min="3" max="25" step="1" value="8">
           </div>
         </div>
@@ -529,10 +567,12 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
             <label>Horas al día (temporada de frío): <b id="vCal">2</b></label><input type="range" id="aCalH" min="0.5" max="12" step="0.5" value="2">
           </div>
         </div>
+        </div>
       </div>
 
       <div class="panel cons-res">
         <h3><span class="num">3</span> Tu resultado</h3>
+        <div class="metodo" id="rMetodo"></div>
         <div class="dura">
           <span class="k">Tu carga te dura aprox.</span>
           <span class="v" id="rDias">—</span>
@@ -543,21 +583,26 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
           <div><span class="k">Al mes</span><span class="v" id="rMes">—</span></div>
           <div><span class="k">Gasto al mes</span><span class="v" id="rGasto">—</span></div>
         </div>
+        <div class="comparar" id="rComparar"></div>
         <div class="barras" id="rBarras"></div>
         <p class="tip" id="rTip"></p>
+        <div class="advertencia" role="note">
+          <b>⚠️ ESTO ES UN ESTIMADO</b>
+          <span>Los litros, días y costos son aproximados. Tu consumo real depende de tus aparatos, el clima, tus costumbres y el estado de tu instalación. El precio final y los litros exactos se confirman con el medidor de la pipa y tu ticket.</span>
+        </div>
         <button class="btn btn-wa" id="cPedir" type="button" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Programar mi recarga</button>
-        <p class="nota">Es una estimación con datos oficiales y fichas técnicas; tu consumo real depende de tus aparatos y costumbres.</p>
       </div>
     </div>
 
     <details class="fuentes" id="fuentes">
       <summary>📐 Datos técnicos y fuentes (para ingenieros)</summary>
       <div class="fuentes-body">
-        <p><b>Cómo calculamos:</b> cada aparato se convierte a kilogramos de gas por día con <code>kg/h = potencia (kW) × 3.6 ÷ 50 MJ/kg</code>. Para el agua caliente usamos la energía para calentar el agua de la regadera: <code>kg = litros × 4.186 kJ/kg·°C × ΔT ÷ (eficiencia × 50,000 kJ/kg)</code>. Los kilos se pasan a litros con la densidad del gas LP. La duración de la carga es el gas que queda arriba del 20% del medidor dividido entre el consumo diario.</p>
+        <p><b>Cómo calculamos:</b> por defecto estimamos <code>litros al mes = personas × 6.17 kg ÷ 0.54 kg/L</code>. Si das tu carga anterior, usamos tu consumo real: <code>litros ÷ días que te duró</code>. Si activas "Afinar por mis aparatos", cada aparato se convierte a kilogramos de gas por día con <code>kg/h = potencia (kW) × 3.6 ÷ 50 MJ/kg</code>. Para el agua caliente usamos la energía para calentar el agua de la regadera: <code>kg = litros × 4.186 kJ/kg·°C × ΔT ÷ (eficiencia × 50,000 kJ/kg)</code>. Los kilos se pasan a litros con la densidad del gas LP. La duración de la carga es el gas que queda arriba del 20% del medidor dividido entre el consumo diario.</p>
         <div class="tabla-scroll">
         <table>
           <thead><tr><th>Dato</th><th>Valor usado</th><th>Fuente</th></tr></thead>
           <tbody>
+            <tr><td>Consumo por persona</td><td>6.17 kg al mes por persona ÷ 0.54 = 11.4 L al mes por persona</td><td>Referencia de consumo residencial que usa TOMZA para estimar por número de personas</td></tr>
             <tr><td>Densidad del gas LP</td><td>0.54 kg/L</td><td>Comisión Reguladora de Energía (densidad promedio del gas LP nacional). Coincide con la relación entre los precios máximos por kg y por litro que publica la CNE (Querétaro: $20.82/kg y $11.24/L).</td></tr>
             <tr><td>Contenido energético</td><td>50 MJ/kg</td><td>SENER (2019), citado en <a href="https://conahcyt.mx/wp-content/uploads/pronaces/micrositios/energia_y_cambio_climatico/energia/cuadernos_tematicos/Cuaderno_Tematico_I_Pronaces_ECC_ISBN_final.pdf" target="_blank" rel="noopener">Patrones de consumo energético en el sector residencial de México</a> (CONAHCYT, con datos de Conuee)</td></tr>
             <tr><td>Referencia: estufa</td><td>150 kg/vivienda·año</td><td>SENER (2011), mismo documento</td></tr>
@@ -1289,25 +1334,29 @@ pintarGiro("pan");
 document.getElementById("anio").textContent=new Date().getFullYear();
 
 // ===== Calculadora de consumo (HU2 / HU4) =====
-const TEC={dens:0.54,mj:50,quem:2.22,horno:3.5,sec:6.5,secH:0.75,cal:3,pilotoKgDia:113/365,lpm:8,dT:25,efPaso:0.85,efDep:0.78,solar:0.40,maxLlen:0.90,aviso:0.20};
-const kWhKg=TEC.mj/3.6;                   // 13.9 kWh por kg
+const TEC={dens:0.54,kgPersonaMes:6.17,mj:50,quem:2.22,horno:3.5,sec:6.5,secH:0.75,cal:3,pilotoKgDia:113/365,lpm:8,dT:25,efPaso:0.85,efDep:0.78,solar:0.40,maxLlen:0.90,aviso:0.20};
+const kWhKg=TEC.mj/3.6;
 const kgPorKWh=kw=>kw/kWhKg;
 function kgRegadera(min,ef){return (min*TEC.lpm*4.186*TEC.dT)/(ef*TEC.mj*1000)}
-let cSync=false;
+let cSync=false, antUnidad="pesos";
 function calcConsumo(){
   if(!$("cCap")) return;
   if(!cSync){ $("cCap").value=$("cap").value; $("cNivel").value=nivel; }
-  const cap=+$("cCap").value, niv=+$("cNivel").value/100, precio=parseFloat($("cPrecio").value)||CONFIG.precioLitro;
-  $("cNivelTxt").textContent=Math.round(niv*100)+"%";
+  const cap=+$("cCap").value, niv=+$("cNivel").value/100, precio=parseFloat($("cPrecio").value)||CONFIG.precioLitro, pers=+$("cPers").value;
+  $("cNivelTxt").textContent=Math.round(niv*100)+"%"; $("cPersTxt").textContent=pers;
+  // cuánto podemos agregar
   const maxL=Math.max(0,cap*(TEC.maxLlen-niv));
-  let pesos=parseFloat($("cPesos").value)||0;
-  let litros=pesos/precio, aviso="";
-  if(litros>maxL){aviso=`A tu tanque solo le caben ${Math.round(maxL)} L (≈ ${mxn(maxL*precio)}) para no pasar del 90%. Calculamos con esa cantidad.`;litros=maxL;}
+  $("cAgregar").textContent= maxL>1 ? `✅ Podemos agregar hasta ${Math.floor(maxL)} L (≈ ${mxn(maxL*precio)}) para llegar al 90%.` : "Tu tanque ya está cerca del 90%: no necesita carga.";
+  $("cAgregar").classList.toggle("lleno",maxL<=1);
+  let litros=(parseFloat($("cPesos").value)||0)/precio, aviso="";
+  if(litros>maxL){aviso=`Lo que quieres cargar no cabe. El máximo es ${Math.floor(maxL)} L (≈ ${mxn(maxL*precio)}); calculamos con esa cantidad.`;litros=maxL;}
   $("cAviso").textContent=aviso; $("cAviso").classList.toggle("on",!!aviso);
   const despues=niv+litros/cap;
   $("cLitros").textContent=litros.toLocaleString("es-MX",{maximumFractionDigits:0})+" L";
   $("cDespues").textContent=Math.round(despues*100)+"%";
-  // aparatos → kg/día
+  // 1) estimado por personas
+  const lDiaPers=pers*TEC.kgPersonaMes/TEC.dens/30.4;
+  // 2) por aparatos
   const det=[];
   if($("aEstufa").checked){const q=+$("aQuem").value,h=+$("aHorno").value;det.push(["🍳 Estufa y horno",kgPorKWh(TEC.quem)*q/60+kgPorKWh(TEC.horno)*h/7,"#F0762B","eEstufa"]);}else $("eEstufa").textContent="";
   if($("aAgua").checked){
@@ -1319,30 +1368,43 @@ function calcConsumo(){
   } else $("eAgua").textContent="";
   if($("aSec").checked){det.push(["👕 Secadora",kgPorKWh(TEC.sec)*TEC.secH*(+$("aSecN").value)/7,"#F5B21E","eSec"]);}else $("eSec").textContent="";
   if($("aCal").checked){det.push(["🔥 Calefactor",kgPorKWh(TEC.cal)*(+$("aCalH").value),"#8FB8E8","eCal"]);}else $("eCal").textContent="";
-  const kgDia=det.reduce((s,d)=>s+d[1],0), lDia=kgDia/TEC.dens, lMes=lDia*30.4;
   det.forEach(d=>$(d[3]).textContent=(d[1]/TEC.dens*30.4).toFixed(0)+" L/mes");
+  const lDiaAp=det.reduce((s,d)=>s+d[1],0)/TEC.dens;
+  // 3) carga anterior (consumo real)
+  const antM=parseFloat($("cAntMonto").value)||0, antD=parseFloat($("cAntDias").value)||0;
+  const antL=antUnidad==="pesos"?antM/precio:antM;
+  const lDiaReal=(antL>0&&antD>0)?antL/antD:0;
+  const afinar=$("cAfinar").checked;
+  let lDia, metodo;
+  if(lDiaReal>0){lDia=lDiaReal;metodo="📊 Según tu carga anterior ("+Math.round(antL)+" L en "+antD+" días)";}
+  else if(afinar&&lDiaAp>0){lDia=lDiaAp;metodo="🔧 Estimado por tus aparatos";}
+  else {lDia=lDiaPers;metodo="👨‍👩‍👧 Estimado para "+pers+(pers===1?" persona":" personas")+" (6.17 kg por persona al mes)";}
+  $("rMetodo").textContent=metodo;
+  const lMes=lDia*30.4;
+  // comparación
+  const cmp=[];
+  if(lDiaReal>0) cmp.push("Para "+pers+" personas el estimado sería "+Math.round(lDiaPers*30.4)+" L al mes; tú gastas "+Math.round(lDiaReal*30.4)+" L al mes ("+(lDiaReal>lDiaPers?"+":"")+Math.round((lDiaReal/lDiaPers-1)*100)+"%).");
+  else if(afinar&&lDiaAp>0) cmp.push("Por número de personas el estimado sería "+Math.round(lDiaPers*30.4)+" L al mes.");
+  $("rComparar").textContent=cmp.join(" ");
   const util=cap*Math.max(0,despues-TEC.aviso);
   if(lDia>0){
     const dias=util/lDia;
     $("rDias").textContent=dias>=1?Math.floor(dias)+" días":"menos de 1 día";
     const f=new Date(Date.now()+dias*864e5);
     $("rFecha").textContent=util>0?"Recarga cerca del "+f.toLocaleDateString("es-MX",{day:"numeric",month:"long"})+" (cuando marque 20%)":"Tu tanque ya está en 20% o menos: pide hoy";
-  } else { $("rDias").textContent="—"; $("rFecha").textContent="Activa al menos un aparato"; }
+  } else { $("rDias").textContent="—"; $("rFecha").textContent=""; }
   $("rDia").textContent=lDia.toFixed(1)+" L";
   $("rMes").textContent=Math.round(lMes)+" L";
   $("rGasto").textContent=mxn(lMes*precio);
-  const tot=kgDia||1;
-  $("rBarras").innerHTML=det.map(d=>`<div class="barra"><div class="lbl"><span>${d[0]}</span><span>${Math.round(d[1]/tot*100)}%</span></div><div class="bg"><div class="fg" style="width:${(d[1]/tot*100).toFixed(1)}%;background:${d[2]}"></div></div></div>`).join("");
-  // consejo
+  // barras solo en modo aparatos
+  const tot=lDiaAp*TEC.dens||1;
+  $("rBarras").innerHTML=(afinar&&!lDiaReal)?det.map(d=>`<div class="barra"><div class="lbl"><span>${d[0]}</span><span>${Math.round(d[1]/tot*100)}%</span></div><div class="bg"><div class="fg" style="width:${(d[1]/tot*100).toFixed(1)}%;background:${d[2]}"></div></div></div>`).join(""):"";
   let tip="";
-  const mayor=det.slice().sort((a,b)=>b[1]-a[1])[0];
-  if($("aAgua").checked&&$("aTipo").value==="deposito"&&$("aPiloto").checked) tip="💡 El piloto encendido del boiler gasta unos 113 kg de gas al año (Conuee). Un calentador con encendido electrónico o de paso te ahorra esa cantidad.";
-  else if(mayor&&mayor[0].includes("Agua")) tip="💡 El agua caliente es tu mayor gasto. Bajar 2 minutos cada regadera ahorra cerca de "+Math.round(+$("aPers").value*kgRegadera(2,TEC.efPaso)/TEC.dens*30.4)+" L al mes.";
-  else if(mayor&&mayor[0].includes("Estufa")) tip="💡 Tapar las ollas y usar la flama del tamaño de la olla reduce el consumo de la estufa.";
-  else if(mayor&&mayor[0].includes("Calefactor")) tip="💡 El calefactor consume mucho: úsalo en espacios cerrados pequeños y siempre con ventilación.";
-  else if(mayor&&mayor[0].includes("Secadora")) tip="💡 Junta la ropa para hacer cargas completas en la secadora.";
-  $("rTip").textContent=tip; $("rTip").style.display=tip?"block":"none";
-  window.__cons={cap,niv,litros,despues,lDia,lMes,precio};
+  if(lDiaReal>0&&lDiaReal>lDiaPers*1.3) tip="💡 Gastas más que el promedio para tu hogar. Revisa que no haya fugas (prueba con agua y jabón) y si el boiler deja el piloto encendido.";
+  else if(afinar&&$("aAgua").checked&&$("aTipo").value==="deposito"&&$("aPiloto").checked) tip="💡 El piloto encendido del boiler gasta unos 113 kg de gas al año (Conuee). Un calentador con encendido electrónico o de paso te ahorra esa cantidad.";
+  else tip="💡 El agua caliente suele ser el mayor gasto de gas en casa. Bajar 2 minutos cada regadera ahorra cerca de "+Math.round(pers*kgRegadera(2,TEC.efPaso)/TEC.dens*30.4)+" L al mes.";
+  $("rTip").textContent=tip;
+  window.__cons={cap,niv,litros,despues,lDia,lMes,precio,pers,maxL};
 }
 (()=>{
   window.__consReady=true;
@@ -1352,25 +1414,25 @@ function calcConsumo(){
   ["aEstufa","aAgua","aSec","aCal"].forEach(id=>$(id).addEventListener("change",e=>{e.target.closest(".aparato").classList.toggle("on",e.target.checked);calcConsumo();}));
   $("aTipo").addEventListener("change",()=>{$("wPiloto").hidden=$("aTipo").value!=="deposito";calcConsumo();});
   $("wPiloto").hidden=true;
-  ["aPiloto","cPrecio"].forEach(id=>$(id).addEventListener("input",calcConsumo));
+  $("cAfinar").addEventListener("change",()=>{$("cAparatos").classList.toggle("off",!$("cAfinar").checked);calcConsumo();});
+  $("cPers").addEventListener("input",()=>{$("aPers").value=$("cPers").value;$("vPers").textContent=$("cPers").value;calcConsumo();});
+  ["aPiloto","cPrecio","cAntMonto","cAntDias"].forEach(id=>$(id).addEventListener("input",calcConsumo));
+  document.querySelectorAll("#cAntUnidad button").forEach(b=>b.addEventListener("click",()=>{antUnidad=b.dataset.u;document.querySelectorAll("#cAntUnidad button").forEach(x=>x.classList.toggle("on",x===b));$("cAntMonto").placeholder=antUnidad==="pesos"?"Ej. 1000":"Ej. 90";calcConsumo();}));
   $("cPesos").addEventListener("input",()=>{document.querySelectorAll("#cChips button").forEach(b=>b.classList.toggle("on",b.dataset.v===$("cPesos").value));calcConsumo();});
   document.querySelectorAll("#cChips button").forEach(b=>b.addEventListener("click",()=>{
-    if(b.dataset.v==="lleno"){const cap=+$("cCap").value,niv=+$("cNivel").value/100,pr=parseFloat($("cPrecio").value)||CONFIG.precioLitro;$("cPesos").value=Math.round(Math.max(0,cap*(TEC.maxLlen-niv))*pr);}
+    if(b.dataset.v==="lleno"){const c=window.__cons||{};$("cPesos").value=Math.floor((c.maxL||0)*(c.precio||CONFIG.precioLitro));}
     else $("cPesos").value=b.dataset.v;
     document.querySelectorAll("#cChips button").forEach(x=>x.classList.toggle("on",x===b));calcConsumo();
   }));
-  // sincronizar con la calculadora del tanque
   $("cCap").addEventListener("change",()=>{$("cap").value=$("cCap").value;cSync=true;calcular();cSync=false;});
   $("cNivel").addEventListener("input",()=>{cSync=true;setNivel(+$("cNivel").value,true);cSync=false;});
   $("cPedir").addEventListener("click",()=>{
     const c=window.__cons||{};
-    const msg="¡Hola TOMZA! Quiero programar mi recarga 🚚\n\n🛢️ Tanque: "+c.cap+" L\n📉 Medidor ahora: "+Math.round(c.niv*100)+"%\n💰 Quiero cargar: "+mxn((c.litros||0)*c.precio)+" (≈ "+Math.round(c.litros||0)+" L)\n📊 Consumo estimado: "+Math.round(c.lMes||0)+" L al mes\n\n¿Qué día y hora me pueden entregar?";
+    const msg="¡Hola TOMZA! Quiero programar mi recarga 🚚\n\n👨‍👩‍👧 Personas en casa: "+c.pers+"\n🛢️ Tanque: "+c.cap+" L\n📉 Medidor hoy: "+Math.round(c.niv*100)+"%\n💰 Quiero cargar: "+mxn((c.litros||0)*c.precio)+" (≈ "+Math.round(c.litros||0)+" L)\n📊 Consumo estimado: "+Math.round(c.lMes||0)+" L al mes\n\n¿Qué día y hora me pueden entregar?";
     window.open(waLink(msg),"_blank","noopener");
   });
   calcConsumo();
 })();
-
-
 // ===== HU1: instalar como app =====
 (()=>{
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
