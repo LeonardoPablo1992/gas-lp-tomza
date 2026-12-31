@@ -430,6 +430,20 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   body{padding-bottom:84px}
 }
 @media (min-width:621px){.app-banner{bottom:110px}}
+
+/* ===== Consumo primero + pestañas ===== */
+.consumo-top{padding-top:40px;background:linear-gradient(180deg,#EAF1FA 0,#F6F9FD 260px,#fff 520px)}
+.mas{border-top:6px solid var(--amarillo);background:#fff}
+.pestanas-bar{position:sticky;top:72px;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(15,42,92,.08)}
+.mas-tit{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rojo);padding-top:12px}
+.pestanas{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px;scrollbar-width:none}
+.pestanas::-webkit-scrollbar{display:none}
+.pestanas button{flex:none;border:2px solid #DDE2EC;background:#fff;color:var(--azul);font-family:inherit;font-weight:800;font-size:.92rem;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.pestanas button:hover{border-color:var(--azul-cl)}
+.pestanas button.on{background:var(--azul);border-color:var(--azul);color:#fff;box-shadow:0 6px 14px rgba(26,61,124,.25)}
+.tab-panel{display:none}
+.tab-panel.on{display:block;animation:fade .3s}
+#tp-inicio .beneficios{margin-top:-34px}
 </style>
 </head>
 <body>
@@ -455,24 +469,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   </div>
 </header>
 
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <div>
-      <span class="chip">🏠 Servicio residencial · Querétaro</span>
-      <h1>Gas seguro, <span class="tag"><span>rápido</span></span> y confiable</h1>
-      <p class="lead">Llegamos hasta tu hogar. Pide por WhatsApp, te confirmamos la hora de entrega y recibes tus litros completos.</p>
-      <div class="ctas">
-        <a class="btn btn-amarillo" href="#consumo">🔥 ¿Cuánto gas ocupa mi casa?</a>
-        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Pedir por WhatsApp</a>
-        <button class="btn btn-blanco" type="button" data-abrir-litros>💰 ¿Cuánto me rinde mi dinero?</button>
-      </div>
-      <p class="tel">¿Tienes un negocio? <a href="#negocios" style="color:var(--amarillo);font-size:1rem;text-decoration:underline">Conoce TOMZA Negocios →</a><br>O llámanos: <a href="tel:+524424090631">442 409 0631</a> · Atención inmediata</p>
-    </div>
-    <div class="hero-img"><img src="assets/hero-pipa.jpg" alt="Pipa de gas TOMZA en un fraccionamiento"></div>
-  </div>
-</section>
-
-<section class="bloque gris consumo-top" id="consumo">
+<section class="bloque consumo-top" id="consumo">
   <div class="wrap">
     <div class="titulo">
       <span class="eyebrow">Calculadora de consumo</span>
@@ -585,7 +582,36 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   </div>
 </section>
 
-
+<section class="mas" id="masTomza" aria-label="Más de TOMZA">
+  <div class="pestanas-bar">
+    <div class="wrap">
+      <p class="mas-tit">Más de TOMZA</p>
+      <div class="pestanas" role="tablist">
+        <button type="button" role="tab" data-tp="tp-inicio" class="on">🏠 Inicio</button>
+        <button type="button" role="tab" data-tp="tp-calcula">🛢️ Calcula tu carga</button>
+        <button type="button" role="tab" data-tp="tp-negocios">🏢 Negocios</button>
+        <button type="button" role="tab" data-tp="tp-seguridad">🛡️ Seguridad</button>
+        <button type="button" role="tab" data-tp="tp-faq">❓ Preguntas</button>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel on" id="tp-inicio" role="tabpanel">
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="chip">🏠 Servicio residencial · Querétaro</span>
+      <h1>Gas seguro, <span class="tag"><span>rápido</span></span> y confiable</h1>
+      <p class="lead">Llegamos hasta tu hogar. Pide por WhatsApp, te confirmamos la hora de entrega y recibes tus litros completos.</p>
+      <div class="ctas">
+        <a class="btn btn-amarillo" href="#consumo">🔥 ¿Cuánto gas ocupa mi casa?</a>
+        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Pedir por WhatsApp</a>
+        <button class="btn btn-blanco" type="button" data-abrir-litros>💰 ¿Cuánto me rinde mi dinero?</button>
+      </div>
+      <p class="tel">¿Tienes un negocio? <a href="#negocios" style="color:var(--amarillo);font-size:1rem;text-decoration:underline">Conoce TOMZA Negocios →</a><br>O llámanos: <a href="tel:+524424090631">442 409 0631</a> · Atención inmediata</p>
+    </div>
+    <div class="hero-img"><img src="assets/hero-pipa.jpg" alt="Pipa de gas TOMZA en un fraccionamiento"></div>
+  </div>
+</section>
 <div class="wrap beneficios">
   <div class="grid4">
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Hora confirmada</h3><p>Te decimos cuándo llegamos. Adiós al silbato.</p></div>
@@ -595,7 +621,30 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   </div>
 </div>
 
-<section class="bloque gris" id="calcula" style="margin-top:60px">
+<section class="bloque" id="como">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Así de fácil</span>
+      <h2>Tu gas en 3 pasos</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><div class="c">1</div><h3>Escríbenos</h3><p>Por WhatsApp o llamada. Dinos tu zona y cuánto necesitas.</p></div>
+      <div class="paso"><div class="c">2</div><h3>Te confirmamos la hora</h3><p>Recibes un horario de entrega. Sin esperar el silbato.</p></div>
+      <div class="paso"><div class="c">3</div><h3>Recibe y paga</h3><p>Medidor en ceros, carga, ticket y pago como prefieras.</p></div>
+    </div>
+  </div>
+</section>
+<section class="cta-final">
+  <div class="wrap">
+    <h2>Haz tu pedido hoy</h2>
+    <p>Atención inmediata en Querétaro</p>
+    <a class="num-grande" href="tel:+524424090631">📞 442 409 0631</a><br>
+    <a class="btn btn-wa" id="finalWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Escríbenos por WhatsApp</a>
+  </div>
+</section>
+  </div>
+  <div class="tab-panel" id="tp-calcula" role="tabpanel">
+<section class="bloque gris" id="calcula">
   <div class="wrap">
     <div class="titulo">
       <span class="eyebrow">Arma tu pedido en 1 minuto</span>
@@ -748,23 +797,8 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     </div>
   </div>
 </section>
-
-
-<section class="bloque" id="como">
-  <div class="wrap">
-    <div class="titulo">
-      <span class="eyebrow">Así de fácil</span>
-      <h2>Tu gas en 3 pasos</h2>
-    </div>
-    <div class="pasos">
-      <div class="paso"><div class="c">1</div><h3>Escríbenos</h3><p>Por WhatsApp o llamada. Dinos tu zona y cuánto necesitas.</p></div>
-      <div class="paso"><div class="c">2</div><h3>Te confirmamos la hora</h3><p>Recibes un horario de entrega. Sin esperar el silbato.</p></div>
-      <div class="paso"><div class="c">3</div><h3>Recibe y paga</h3><p>Medidor en ceros, carga, ticket y pago como prefieras.</p></div>
-    </div>
   </div>
-</section>
-
-
+  <div class="tab-panel" id="tp-negocios" role="tabpanel">
 <section class="bloque negocios" id="negocios">
   <div class="wrap">
     <div class="titulo">
@@ -851,7 +885,8 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     </div>
   </div>
 </section>
-
+  </div>
+  <div class="tab-panel" id="tp-seguridad" role="tabpanel">
 <section class="bloque gris" id="seguridad">
   <div class="wrap">
     <div class="titulo">
@@ -891,7 +926,8 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     </div>
   </div>
 </section>
-
+  </div>
+  <div class="tab-panel" id="tp-faq" role="tabpanel">
 <section class="bloque" id="faq">
   <div class="wrap">
     <div class="titulo">
@@ -907,13 +943,6 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     </div>
   </div>
 </section>
-
-<section class="cta-final">
-  <div class="wrap">
-    <h2>Haz tu pedido hoy</h2>
-    <p>Atención inmediata en Querétaro</p>
-    <a class="num-grande" href="tel:+524424090631">📞 442 409 0631</a><br>
-    <a class="btn btn-wa" id="finalWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Escríbenos por WhatsApp</a>
   </div>
 </section>
 
@@ -1371,6 +1400,30 @@ function calcConsumo(){
   $("appBannerX").addEventListener("click",()=>{$("appBanner").hidden=true;guardar("tomzaBannerX",Date.now());});
 })();
 if("serviceWorker" in navigator && location.protocol==="https:"){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
+
+
+// ===== Pestañas "Más de TOMZA" =====
+function abrirPestana(id,scroll){
+  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("on",p.id===id));
+  document.querySelectorAll(".pestanas button").forEach(b=>{const on=b.dataset.tp===id;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);if(on)b.scrollIntoView({inline:"center",block:"nearest"});});
+  if(scroll){const y=$("masTomza").getBoundingClientRect().top+scrollY-72;window.scrollTo({top:y,behavior:"smooth"});}
+}
+document.querySelectorAll(".pestanas button").forEach(b=>b.addEventListener("click",()=>abrirPestana(b.dataset.tp,true)));
+function irA(hash){
+  if(!hash||hash==="#") return false;
+  const el=document.querySelector(hash); if(!el) return false;
+  const panel=el.closest(".tab-panel");
+  if(panel){ abrirPestana(panel.id,false); }
+  setTimeout(()=>{const off=panel?140:80;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});},30);
+  return true;
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  const h=a.getAttribute("href"); if(h.length<2||a.hasAttribute("data-instalar")||a.hasAttribute("data-abrir-litros")) return;
+  if(irA(h)){ e.preventDefault(); history.replaceState(null,"",h); $("menu").classList.remove("abierto"); }
+});
+if(location.hash) setTimeout(()=>irA(location.hash),200);
+window.addEventListener("hashchange",()=>irA(location.hash));
 
 // Tabs
 document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
