@@ -9,6 +9,13 @@ Landing page de una sola página para pedidos de gas LP en Querétaro. Los pedid
 - Sección **TOMZA Negocios**: ventajas, comparativa y formulario de cotización.
 - Consejos de seguridad y preguntas frecuentes.
 
+
+## Novedades (diciembre 2026)
+- **App instalable (PWA):** `manifest.webmanifest`, `sw.js` e `icons/`. Se agrega a la pantalla de inicio en iPhone (Compartir → Agregar a inicio) y Android/Chrome (botón Instalar).
+- **¿Cuánto gas ocupo?:** calculadora de consumo por aparatos (estufa/horno, agua caliente de paso/depósito/solar, secadora, calefactor) con la tabla de datos técnicos y fuentes (SENER, Conuee, CRE/CNE, NOM-003-ENER-2021, fichas técnicas).
+- **Medidor interactivo** rediseñado con los colores de la marca.
+- Para publicar cambios grandes, sube el número de `VERSION` en `sw.js` (por ejemplo `tomza-v5`).
+
 ## Cómo actualizarla
 Todo lo que se edita está en el objeto `CONFIG`, al final de `index.html`:
 

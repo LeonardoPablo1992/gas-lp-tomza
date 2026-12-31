@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A3D7C">
+<meta name="description" content="Gas LP a domicilio en Querétaro. Pide por WhatsApp, calcula tu carga y cuánto gas ocupas.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gas TOMZA">
 <title>TOMZA Querétaro · Gas LP a domicilio</title>
 <link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -102,7 +111,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-cl)
 .ola{animation:ola 3s linear infinite}
 @keyframes ola{from{transform:translateX(0)}to{transform:translateX(-80px)}}
 .medidor{display:flex;align-items:center;gap:18px;margin-top:16px}
-.dial{width:190px;flex:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:50%}
+.dial{flex:none;touch-action:none;user-select:none;-webkit-user-select:none}
 .dial:active{cursor:grabbing}
 .dial:focus-visible{outline:3px solid var(--azul-cl);outline-offset:4px}
 .dial svg{width:100%;display:block}
@@ -259,6 +268,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 .aviso-precio.compacto{font-size:.76rem;padding:10px 12px}
 .legal{background:#0A1E45;color:rgba(255,255,255,.7);font-size:.78rem;padding:16px 0;text-align:center;line-height:1.6}
 .legal b{color:#fff}
+.legal .derechos{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:.02em}
 
 .horarios{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--azul-cl) var(--gris);-webkit-overflow-scrolling:touch}
 .horarios::-webkit-scrollbar{height:6px}.horarios::-webkit-scrollbar-thumb{background:var(--azul-cl);border-radius:6px}.horarios::-webkit-scrollbar-track{background:var(--gris);border-radius:6px}
@@ -317,6 +327,86 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   .flotante svg{width:30px;height:30px}
   .form-fin{padding-right:0}
 }
+
+/* ===== Medidor rediseñado ===== */
+.dial{position:relative;width:230px;border-radius:24px;padding:6px 6px 0;background:linear-gradient(160deg,#F7FAFE,#EAF1FA);box-shadow:inset 0 0 0 1px #DCE4F0,0 10px 24px rgba(15,42,92,.12)}
+.dial svg{overflow:visible}
+#aguja{transition:transform .25s cubic-bezier(.3,1.5,.6,1);transform-origin:120px 120px}
+.dial.arrastrando #aguja{transition:none}
+#gThumb{cursor:grab;transition:stroke .2s}
+.dial.arrastrando #gThumb{cursor:grabbing}
+.dial-hint{display:block;text-align:center;font-size:.72rem;font-weight:800;color:var(--muted);padding:0 0 8px;letter-spacing:.02em}
+.chips-nivel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips-nivel button{border:2px solid #DDE2EC;background:#fff;border-radius:999px;padding:6px 11px;font-family:inherit;font-weight:800;font-size:.8rem;color:var(--azul);cursor:pointer}
+.chips-nivel button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+@media (max-width:520px){.dial{width:250px}.chips-nivel{justify-content:center}}
+
+/* ===== Calculadora de consumo ===== */
+.cons-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.cons-grid input[type=range]{width:100%;accent-color:var(--rojo)}
+.carga-res{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.carga-res>div{background:var(--gris);border-radius:12px;padding:12px}
+.carga-res .k,.kpis .k{display:block;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.carga-res .v{display:block;font-size:1.35rem;font-weight:800;color:var(--azul)}
+.cons-aviso{display:none;margin-top:10px;background:#FFF4E0;color:#8A4B00;border-radius:10px;padding:10px 12px;font-size:.84rem;font-weight:700}
+.cons-aviso.on{display:block}
+.aparato{border:2px solid #E3E8F0;border-radius:14px;margin-top:10px;overflow:hidden;transition:border-color .2s}
+.aparato.on{border-color:var(--azul-cl)}
+.ap-head{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:12px 14px;cursor:pointer;color:var(--azul)}
+.ap-head input{width:20px;height:20px;accent-color:var(--rojo)}
+.ap-head span{flex:1;font-weight:800}
+.ap-head em{font-style:normal;font-size:.78rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.ap-body{display:none;padding:0 14px 14px}
+.aparato.on .ap-body{display:block}
+.ap-body label{margin-top:10px}
+.chk{display:flex!important;align-items:center;gap:8px;font-weight:700!important;color:var(--texto)!important}
+.chk input{width:18px;height:18px;accent-color:var(--rojo)}
+.cons-res{background:linear-gradient(160deg,var(--azul-osc),var(--azul));color:#fff}
+.cons-res h3{color:#fff}
+.dura{text-align:center;background:rgba(255,255,255,.1);border-radius:16px;padding:16px;margin:6px 0 14px}
+.dura .k{display:block;font-size:.8rem;font-weight:700;opacity:.85}
+.dura .v{display:block;font-size:2.4rem;font-weight:800;line-height:1.1;color:var(--amarillo)}
+.dura .s{display:block;font-size:.88rem;font-weight:700;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis>div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 8px;text-align:center}
+.kpis .k{color:rgba(255,255,255,.7);font-size:.66rem}
+.kpis .v{display:block;font-weight:800;font-size:1.02rem}
+.barras{margin:16px 0 8px;display:grid;gap:8px}
+.barra .lbl{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:3px}
+.barra .bg{height:10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.barra .fg{height:100%;border-radius:999px;transition:width .4s}
+.tip{font-size:.85rem;background:rgba(245,178,30,.15);border-left:4px solid var(--amarillo);border-radius:8px;padding:10px 12px;margin:10px 0 14px}
+.cons-res .nota{color:rgba(255,255,255,.7)}
+.fuentes{margin-top:26px;background:#fff;border:2px solid #E3E8F0;border-radius:16px;overflow:hidden}
+.fuentes summary{cursor:pointer;padding:16px 20px;font-weight:800;color:var(--azul);list-style:none}
+.fuentes summary::-webkit-details-marker{display:none}
+.fuentes-body{padding:0 20px 20px;font-size:.88rem;color:var(--texto)}
+.fuentes-body code{background:var(--gris);padding:2px 6px;border-radius:6px;font-size:.82rem}
+.tabla-scroll{overflow-x:auto;margin-top:12px}
+.fuentes table{width:100%;border-collapse:collapse;min-width:620px}
+.fuentes th,.fuentes td{text-align:left;padding:10px;border-bottom:1px solid #E6EAF1;vertical-align:top}
+.fuentes th{background:var(--gris);color:var(--azul)}
+.fuentes td:first-child{font-weight:700;color:var(--azul)}
+.fuentes a{color:var(--azul-cl)}
+@media (max-width:1100px){.cons-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cons-res{grid-column:1/-1}}
+@media (max-width:760px){.cons-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== App instalable ===== */
+@media (max-width:1439px){.btn-app{display:none!important}}
+.btn-app{background:#fff;color:var(--azul);border:2px solid var(--azul);padding:9px 16px;font-size:.88rem}
+.app-banner{position:fixed;left:12px;right:84px;bottom:14px;z-index:70;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 14px 36px rgba(15,42,92,.28);border:1px solid #E3E8F0;animation:fade .3s}
+.app-banner[hidden]{display:none}
+.app-banner img{border-radius:10px;flex:none}
+.app-banner div{flex:1;min-width:0;font-size:.78rem;color:var(--muted);line-height:1.3}
+.app-banner b{display:block;color:var(--azul);font-size:.9rem}
+.app-banner .btn{padding:9px 14px;font-size:.85rem}
+.ab-x{background:none;border:0;font-size:1.4rem;color:var(--muted);cursor:pointer;padding:0 4px}
+.pasos-app{padding-left:20px;display:grid;gap:12px;font-size:.95rem}
+.pasos-app li::marker{font-weight:800;color:var(--rojo)}
+@media (min-width:900px){.app-banner{left:auto;right:96px;max-width:420px}}
+
+.pasos-app[hidden]{display:none}
+.chk[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -328,12 +418,14 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     <ul id="menu">
       <li><a href="#" data-abrir-litros>Mi dinero en litros</a></li>
       <li><a href="#calcula">Calcula tu gas</a></li>
+      <li><a href="#consumo">¿Cuánto gas ocupo?</a></li>
       <li><a href="#como">Cómo pedir</a></li>
       <li><a href="#seguridad">Seguridad</a></li>
+      <li class="solo-movil"><a href="#" data-instalar>📲 Instalar app</a></li>
       <li class="solo-movil"><a href="#negocios" style="background:var(--amarillo);color:var(--azul-osc);padding:8px 14px;border-radius:999px">🏢 Negocios</a></li>
       <li><a href="#faq">Preguntas</a></li>
     </ul>
-    <div class="nav-ctas"><a class="btn btn-neg" href="#negocios">🏢 Negocios</a><a class="btn btn-rojo" href="#calcula">Pedir gas</a></div>
+    <div class="nav-ctas"><button class="btn btn-app" type="button" data-instalar hidden>📲 Instalar app</button><a class="btn btn-neg" href="#negocios">🏢 Negocios</a><a class="btn btn-rojo" href="#calcula">Pedir gas</a></div>
     <button class="menu-btn" aria-label="Menú" onclick="document.getElementById('menu').classList.toggle('abierto')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -429,29 +521,32 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 
         <div class="medidor">
           <div class="dial" id="dial" tabindex="0" role="slider" aria-labelledby="lblNivel" aria-valuemin="5" aria-valuemax="85" aria-valuenow="20" aria-valuetext="20 por ciento">
-            <svg viewBox="0 0 200 200">
+            <svg viewBox="0 0 240 216" aria-hidden="true">
               <defs>
-                <radialGradient id="gBisel" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C4CCD6"/><stop offset="1" stop-color="#6E7A8A"/></radialGradient>
-                <radialGradient id="gCara" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2F7"/></radialGradient>
+                <filter id="gSombra" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F2A5C" flood-opacity=".35"/></filter>
+                <radialGradient id="gHub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#C9D3E3"/></radialGradient>
               </defs>
-              <circle cx="100" cy="100" r="97" fill="url(#gBisel)"/>
-              <circle cx="100" cy="100" r="86" fill="url(#gCara)" stroke="#1A3D7C" stroke-width="2"/>
-              <g id="zonas"></g>
-              <path id="arcoValor" fill="none" stroke="#1A3D7C" stroke-width="4" stroke-linecap="round" opacity=".35"/>
-              <g id="marcas" font-size="10" font-weight="800" fill="#1A3D7C" text-anchor="middle"></g>
-              <text x="100" y="132" text-anchor="middle" font-size="9" font-weight="800" fill="#5B6478" letter-spacing="1">GAS L.P.</text>
-              <g id="aguja">
-                <path d="M100 100 L96 104 L100 30 L104 104Z" fill="#D9232E"/>
-              </g>
-              <circle cx="100" cy="100" r="11" fill="url(#gBisel)" stroke="#1A3D7C" stroke-width="2"/>
-              <circle cx="100" cy="100" r="3.5" fill="#1A3D7C"/>
-              <text x="100" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="#5B6478">↻ gira la aguja</text>
+              <circle cx="120" cy="120" r="112" fill="#fff"/>
+              <circle cx="120" cy="120" r="112" fill="none" stroke="#E3E9F2" stroke-width="2"/>
+              <g id="gTrack"></g>
+              <g id="gValor"></g>
+              <g id="gMarcas" font-size="10" font-weight="800" fill="#5B6478" text-anchor="middle"></g>
+              <g id="gZonas"></g>
+              <g id="aguja"><path d="M120 120 L116.5 124 L120 52 L123.5 124Z" fill="#0F2A5C"/></g>
+              <circle cx="120" cy="120" r="10" fill="url(#gHub)" stroke="#0F2A5C" stroke-width="2"/>
+              <text id="gPct" x="120" y="166" text-anchor="middle" font-size="30" font-weight="800" fill="#1A3D7C">20%</text>
+              <text x="120" y="184" text-anchor="middle" font-size="9" font-weight="800" fill="#5B6478" letter-spacing="2">GAS L.P.</text>
+              <circle id="gThumb" r="12" fill="#fff" stroke="#D9232E" stroke-width="5" filter="url(#gSombra)"/>
             </svg>
+            <span class="dial-hint">Arrastra el punto ↻</span>
           </div>
           <div class="med-info">
             <span class="estado bajo" id="estado">Nivel bajo · pide ya</span>
             <div class="big" id="pctTxt">20%</div>
-            <p class="nota">Gira la aguja como la ves en el medidor de tu tanque. Se llena hasta 90% por seguridad.</p>
+            <p class="nota">Arrastra el punto hasta lo que marca el medidor de tu tanque. Se llena hasta 90% por seguridad.</p>
+            <div class="chips-nivel" id="chipsNivel">
+              <button type="button" data-v="10">10%</button><button type="button" data-v="20">20%</button><button type="button" data-v="30">30%</button><button type="button" data-v="50">50%</button><button type="button" data-v="70">70%</button>
+            </div>
             <div class="pasos-btn">
               <button type="button" id="menos" aria-label="Bajar 5%">−</button>
               <button type="button" id="mas" aria-label="Subir 5%">+</button>
@@ -513,6 +608,120 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section class="bloque" id="consumo">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Calculadora de consumo</span>
+      <h2>¿Cuánto gas ocupo en mi casa?</h2>
+      <p>Dinos cómo está tu tanque, cuánto vas a cargar y qué aparatos usas. Te decimos cuánto te dura la carga y cuándo te toca recargar.</p>
+    </div>
+
+    <div class="cons-grid">
+      <div class="panel">
+        <h3><span class="num">1</span> Tu tanque y tu recarga</h3>
+        <div class="fila">
+          <div><label for="cCap">Capacidad del tanque</label>
+            <select id="cCap"><option value="120">120 L</option><option value="180">180 L</option><option value="300" selected>300 L</option><option value="500">500 L</option><option value="1000">1,000 L</option></select></div>
+          <div><label for="cPrecio">Precio por litro</label>
+            <div class="monto-input"><b>$</b><input type="number" id="cPrecio" step="0.01" min="1" inputmode="decimal"></div></div>
+        </div>
+        <label for="cNivel">% del medidor antes de recargar: <b id="cNivelTxt">20%</b></label>
+        <input type="range" id="cNivel" min="5" max="85" step="1" value="20">
+        <label for="cPesos">¿Cuánto vas a cargar? (pesos)</label>
+        <div class="monto-input"><b>$</b><input type="number" id="cPesos" min="0" step="50" value="1000" inputmode="numeric"></div>
+        <div class="chips" id="cChips"><button type="button" data-v="500">$500</button><button type="button" data-v="1000" class="on">$1,000</button><button type="button" data-v="1500">$1,500</button><button type="button" data-v="2000">$2,000</button><button type="button" data-v="lleno">Llenar</button></div>
+        <div class="carga-res">
+          <div><span class="k">Litros que cargas</span><span class="v" id="cLitros">—</span></div>
+          <div><span class="k">Tu tanque queda en</span><span class="v" id="cDespues">—</span></div>
+        </div>
+        <div class="cons-aviso" id="cAviso"></div>
+      </div>
+
+      <div class="panel">
+        <h3><span class="num">2</span> Tus aparatos de gas</h3>
+        <div class="aparato on" data-ap="estufa">
+          <label class="ap-head"><input type="checkbox" id="aEstufa" checked><span>🍳 Estufa y horno</span><em id="eEstufa"></em></label>
+          <div class="ap-body">
+            <label>Minutos con quemadores encendidos al día: <b id="vQuem">120</b></label><input type="range" id="aQuem" min="0" max="360" step="15" value="120">
+            <label>Horas de horno a la semana: <b id="vHorno">1</b></label><input type="range" id="aHorno" min="0" max="14" step="0.5" value="1">
+          </div>
+        </div>
+        <div class="aparato on" data-ap="agua">
+          <label class="ap-head"><input type="checkbox" id="aAgua" checked><span>🚿 Agua caliente</span><em id="eAgua"></em></label>
+          <div class="ap-body">
+            <label for="aTipo">Tipo de calentador</label>
+            <select id="aTipo"><option value="paso">Calentador de paso (instantáneo)</option><option value="deposito">Boiler de depósito</option><option value="solar">Solar con respaldo de gas</option></select>
+            <label class="chk" id="wPiloto"><input type="checkbox" id="aPiloto" checked> El piloto queda encendido todo el día</label>
+            <label>Personas que se bañan al día: <b id="vPers">4</b></label><input type="range" id="aPers" min="1" max="10" step="1" value="4">
+            <label>Minutos de regadera por persona: <b id="vMin">8</b></label><input type="range" id="aMin" min="3" max="25" step="1" value="8">
+          </div>
+        </div>
+        <div class="aparato" data-ap="secadora">
+          <label class="ap-head"><input type="checkbox" id="aSec"><span>👕 Secadora de ropa</span><em id="eSec"></em></label>
+          <div class="ap-body">
+            <label>Cargas a la semana: <b id="vSec">3</b></label><input type="range" id="aSecN" min="1" max="14" step="1" value="3">
+          </div>
+        </div>
+        <div class="aparato" data-ap="calefactor">
+          <label class="ap-head"><input type="checkbox" id="aCal"><span>🔥 Calefactor</span><em id="eCal"></em></label>
+          <div class="ap-body">
+            <label>Horas al día (temporada de frío): <b id="vCal">2</b></label><input type="range" id="aCalH" min="0.5" max="12" step="0.5" value="2">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel cons-res">
+        <h3><span class="num">3</span> Tu resultado</h3>
+        <div class="dura">
+          <span class="k">Tu carga te dura aprox.</span>
+          <span class="v" id="rDias">—</span>
+          <span class="s" id="rFecha"></span>
+        </div>
+        <div class="kpis">
+          <div><span class="k">Consumo diario</span><span class="v" id="rDia">—</span></div>
+          <div><span class="k">Al mes</span><span class="v" id="rMes">—</span></div>
+          <div><span class="k">Gasto al mes</span><span class="v" id="rGasto">—</span></div>
+        </div>
+        <div class="barras" id="rBarras"></div>
+        <p class="tip" id="rTip"></p>
+        <button class="btn btn-wa" id="cPedir" type="button" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Programar mi recarga</button>
+        <p class="nota">Es una estimación con datos oficiales y fichas técnicas; tu consumo real depende de tus aparatos y costumbres.</p>
+      </div>
+    </div>
+
+    <details class="fuentes" id="fuentes">
+      <summary>📐 Datos técnicos y fuentes (para ingenieros)</summary>
+      <div class="fuentes-body">
+        <p><b>Cómo calculamos:</b> cada aparato se convierte a kilogramos de gas por día con <code>kg/h = potencia (kW) × 3.6 ÷ 50 MJ/kg</code>. Para el agua caliente usamos la energía para calentar el agua de la regadera: <code>kg = litros × 4.186 kJ/kg·°C × ΔT ÷ (eficiencia × 50,000 kJ/kg)</code>. Los kilos se pasan a litros con la densidad del gas LP. La duración de la carga es el gas que queda arriba del 20% del medidor dividido entre el consumo diario.</p>
+        <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Dato</th><th>Valor usado</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Densidad del gas LP</td><td>0.54 kg/L</td><td>Comisión Reguladora de Energía (densidad promedio del gas LP nacional). Coincide con la relación entre los precios máximos por kg y por litro que publica la CNE (Querétaro: $20.82/kg y $11.24/L).</td></tr>
+            <tr><td>Contenido energético</td><td>50 MJ/kg</td><td>SENER (2019), citado en <a href="https://conahcyt.mx/wp-content/uploads/pronaces/micrositios/energia_y_cambio_climatico/energia/cuadernos_tematicos/Cuaderno_Tematico_I_Pronaces_ECC_ISBN_final.pdf" target="_blank" rel="noopener">Patrones de consumo energético en el sector residencial de México</a> (CONAHCYT, con datos de Conuee)</td></tr>
+            <tr><td>Referencia: estufa</td><td>150 kg/vivienda·año</td><td>SENER (2011), mismo documento</td></tr>
+            <tr><td>Referencia: calentador de agua</td><td>186.7 kg/vivienda·año</td><td>GIZ (2017), mismo documento</td></tr>
+            <tr><td>Referencia: calefactor</td><td>361 kg/vivienda·año</td><td>SENER (2011), mismo documento</td></tr>
+            <tr><td>Solar con respaldo de gas</td><td>El gas cubre 40% del agua caliente</td><td>Supuesto del mismo documento (respaldo 40% del tiempo)</td></tr>
+            <tr><td>Piloto de calentador encendido</td><td>113 kg/año (0.31 kg/día)</td><td><a href="https://www.gob.mx/cms/uploads/attachment/file/863928/EE_AGUA__1__compressed.pdf" target="_blank" rel="noopener">Conuee – Eficiencia en calentamiento de agua</a></td></tr>
+            <tr><td>Quemador de estufa</td><td>8,000 kJ/h (2.2 kW)</td><td>Ficha técnica de estufa Mabe (quemadores estándar)</td></tr>
+            <tr><td>Calentador de paso</td><td>Eficiencia 85%</td><td>Fichas Bosch Confort (92–94%) y mínimos de la <a href="https://dof.gob.mx/normasOficiales/8724/sener11_C/sener11_C.html" target="_blank" rel="noopener">NOM-003-ENER-2021</a>; usamos un valor conservador</td></tr>
+            <tr><td>Boiler de depósito</td><td>Eficiencia 78%</td><td>Fichas Calorex Maximus (75–79%) y Truper (carga térmica 2.8 kW)</td></tr>
+            <tr><td>Regadera</td><td>8 L/min, agua de 15 °C a 40 °C (ΔT 25 °C)</td><td>Supuesto de cálculo (mismo ΔT que usan las fichas de calentadores)</td></tr>
+            <tr><td>Horno</td><td>3.5 kW</td><td>Valor típico de fabricante (estimado)</td></tr>
+            <tr><td>Secadora de ropa</td><td>6.5 kW, 45 min por carga</td><td>Valor típico de fabricante (estimado)</td></tr>
+            <tr><td>Calefactor</td><td>3 kW</td><td>Valor típico de fabricante (estimado)</td></tr>
+            <tr><td>Llenado máximo del tanque</td><td>90%</td><td><a href="https://www.transparencia.cdmx.gob.mx/storage/app/uploads/public/5d3/0a5/26d/5d30a526dff74540581919.pdf" target="_blank" rel="noopener">Recomendación de Protección Civil CDMX</a>; algunas guías piden 80% (<a href="https://www.coyoacan.cdmx.gob.mx/Vistas/modulos/que/fuga/guia%20gas.pdf" target="_blank" rel="noopener">Coyoacán</a>)</td></tr>
+            <tr><td>Precio por litro</td><td>Editable</td><td>Precio máximo semanal de la Comisión Nacional de Energía (CNE)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -686,7 +895,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 <footer>
   <div class="wrap">
     <img src="assets/logo-tomza.png" alt="TOMZA">
-    <div>Servicio para la distribución de gas L.P. · Querétaro, Qro.<br>Pedidos: 442 409 0631</div>
+    <div>Servicio para la distribución de gas L.P. · Querétaro, Qro.<br>Pedidos: 442 409 0631<br><a href="#" data-instalar style="color:var(--amarillo);font-weight:800">📲 Instalar la app en tu celular o computadora</a></div>
     <div class="aliadas">
       <div class="aliadas-logos">
         <img src="assets/logo-figra-gas.jpg" alt="Figra Gas" loading="lazy">
@@ -697,7 +906,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 </footer>
 <div class="legal">
   <div class="wrap">
-    © <span id="anio">2026</span> <b>TOMZA®</b>. Todos los derechos reservados.<br>
+    <p class="derechos">© <span id="anio">2026</span> <b>TOMZA®</b> · Todos los derechos reservados.</p>
     TOMZA® y su logotipo son marcas registradas de su titular. Prohibida su reproducción total o parcial sin autorización.<br>
     Los precios del gas LP están sujetos a cambio conforme a los precios máximos publicados por la Comisión Nacional de Energía.
   </div>
@@ -742,6 +951,36 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   </div>
 </div>
 
+
+<div class="app-banner" id="appBanner" hidden>
+  <img src="icons/icon-192.png" alt="" width="44" height="44">
+  <div><b>Gas TOMZA en tu celular</b><span>Agrégala a tu pantalla de inicio y pide gas en un toque.</span></div>
+  <button type="button" class="btn btn-rojo" data-instalar>Instalar</button>
+  <button type="button" class="ab-x" id="appBannerX" aria-label="Cerrar">×</button>
+</div>
+<div class="modal" id="modalApp" role="dialog" aria-modal="true" aria-labelledby="maTit">
+  <div class="modal-box">
+    <div class="modal-head" style="background:linear-gradient(135deg,var(--azul),var(--azul-cl))">
+      <h3 id="maTit">📲 Agrega Gas TOMZA a tu inicio</h3>
+      <p>Queda como una app: abre en pantalla completa y funciona aunque tengas poca señal.</p>
+      <button class="cerrar" type="button" aria-label="Cerrar" data-cerrar>×</button>
+    </div>
+    <div class="modal-body">
+      <ol class="pasos-app" id="pasosIOS">
+        <li>Toca el botón <b>Compartir</b> <span class="ico-sh">⬆️</span> (abajo en Safari, o arriba a la derecha en Chrome).</li>
+        <li>Desliza y elige <b>"Agregar a pantalla de inicio"</b>.</li>
+        <li>Toca <b>Agregar</b>. ¡Listo! Verás el ícono de la flama en tu inicio.</li>
+      </ol>
+      <ol class="pasos-app" id="pasosOtro" hidden>
+        <li>Abre el menú del navegador <b>⋮</b> (arriba a la derecha).</li>
+        <li>Elige <b>"Instalar app"</b> o <b>"Agregar a pantalla principal"</b>.</li>
+        <li>Confirma con <b>Instalar</b>.</li>
+      </ol>
+      <button class="btn btn-azul" type="button" data-cerrar style="width:100%;margin-top:14px">Entendido</button>
+    </div>
+  </div>
+</div>
+
 <a class="flotante" id="flotWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg></a>
 
 <script>
@@ -769,35 +1008,52 @@ $("zona").addEventListener("change", e => {
   else { m.className="zona-ok si"; m.textContent="✓ Sí entregamos en " + e.target.value; }
 });
 
-// Calculadora con tanque y medidor tipo válvula
-let litrosCalc = 0, nivel = 20;
-const A0=-130, A1=130, MIN=5, MAX=85;            // ángulo del dial y rango
-const pol=(r,a)=>{const d=a*Math.PI/180;return [100+r*Math.sin(d),100-r*Math.cos(d)]};
-const arc=(r,a,b)=>{const [x0,y0]=pol(r,a),[x1,y1]=pol(r,b);return `M${x0} ${y0} A${r} ${r} 0 ${b-a>180?1:0} 1 ${x1} ${y1}`};
+// Calculadora con tanque y medidor interactivo
+let litrosCalc = 0, nivel = 20, nivelVis = 20, animId = 0;
+const A0=-135, A1=135, MIN=5, MAX=85, CX=120, CY=120, R=92;
+const pol=(r,a)=>{const d=a*Math.PI/180;return [CX+r*Math.sin(d),CY-r*Math.cos(d)]};
+const arc=(r,a,b)=>{const [x0,y0]=pol(r,a),[x1,y1]=pol(r,b);return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${b-a>180?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`};
 const ang=p=>A0+(A1-A0)*p/100;
-// zonas de color y marcas
+// degradado de marca: rojo (bajo) → naranja → amarillo → azul (lleno)
+const STOPS=[[0,[217,35,46]],[22,[240,118,43]],[40,[245,178,30]],[65,[31,99,176]],[100,[26,61,124]]];
+function colorEn(p){for(let i=1;i<STOPS.length;i++){const [p1,c1]=STOPS[i],[p0,c0]=STOPS[i-1];if(p<=p1){const k=(p-p0)/(p1-p0);return `rgb(${c0.map((v,j)=>Math.round(v+(c1[j]-v)*k)).join(",")})`}}return "rgb(26,61,124)"}
+const SEG=54;
 (()=>{
-  const z=[[0,20,"#D9232E"],[20,30,"#F5B21E"],[30,90,"#2BAA5E"],[90,100,"#1A3D7C"]];
-  $("zonas").innerHTML=z.map(([a,b,c])=>`<path d="${arc(76,ang(a),ang(b))}" stroke="${c}" stroke-width="10" fill="none"/>`).join("");
-  let m="";
-  for(let p=0;p<=100;p+=5){
-    const [x0,y0]=pol(p%10?68:64,ang(p)),[x1,y1]=pol(71,ang(p));
-    m+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#1A3D7C" stroke-width="${p%10?1:2}"/>`;
-    if(p%20===0){const [tx,ty]=pol(52,ang(p));m+=`<text x="${tx}" y="${ty+3.5}">${p}</text>`;}
-  }
-  $("marcas").innerHTML=m;
+  let tr="",mk="";
+  for(let i=0;i<SEG;i++){const a=ang(i*100/SEG)+.6,b=ang((i+1)*100/SEG)-.6;tr+=`<path d="${arc(R,a,b)}" stroke="#E6EBF3" stroke-width="16" fill="none" stroke-linecap="butt"/>`;}
+  $("gTrack").innerHTML=tr;
+  for(let p=0;p<=100;p+=10){const [x0,y0]=pol(R-14,ang(p)),[x1,y1]=pol(R-9,ang(p));mk+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#9AA6B8" stroke-width="${p%20?1:2}"/>`;if(p%20===0){const [tx,ty]=pol(R-26,ang(p));mk+=`<text x="${tx}" y="${ty+3.5}">${p}</text>`;}}
+  $("gMarcas").innerHTML=mk;
+  const z=(p,txt,c)=>{const [x0,y0]=pol(R+10,ang(p)),[x1,y1]=pol(R-10,ang(p)),[tx,ty]=pol(R+20,ang(p));return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><text x="${tx}" y="${ty+3}" font-size="8.5" font-weight="800" fill="${c}" text-anchor="middle">${txt}</text>`};
+  $("gZonas").innerHTML=z(20,"PIDE","#B01822")+z(90,"MÁX","#1A3D7C");
 })();
-function setNivel(v){
+function pintarMedidor(v){
+  let g="";const n=Math.round(SEG*v/100);
+  for(let i=0;i<n;i++){const a=ang(i*100/SEG)+.6,b=ang((i+1)*100/SEG)-.6;g+=`<path d="${arc(R,a,b)}" stroke="${colorEn((i+.5)*100/SEG)}" stroke-width="16" fill="none"/>`;}
+  $("gValor").innerHTML=g;
+  const a=ang(v),[tx,ty]=pol(R,a),c=colorEn(v);
+  const th=$("gThumb"); th.setAttribute("cx",tx); th.setAttribute("cy",ty); th.setAttribute("stroke",c);
+  $("aguja").style.transform=`rotate(${a}deg)`;
+  $("gPct").textContent=Math.round(v)+"%"; $("gPct").setAttribute("fill",v<=20?"#B01822":"#1A3D7C");
+}
+function animarA(dest,inmediato){
+  cancelAnimationFrame(animId);
+  if(inmediato){nivelVis=dest;pintarMedidor(dest);return;}
+  const ini=nivelVis,t0=performance.now(),dur=380;
+  const paso=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);nivelVis=ini+(dest-ini)*e;pintarMedidor(nivelVis);if(k<1)animId=requestAnimationFrame(paso);};
+  animId=requestAnimationFrame(paso);
+}
+function setNivel(v,inmediato){
+  const prev=nivel;
   nivel=Math.max(MIN,Math.min(MAX,Math.round(v)));
+  if(nivel!==prev && inmediato && navigator.vibrate){try{navigator.vibrate(4)}catch(e){}}
+  animarA(nivel,inmediato);
   calcular();
 }
 function calcular(){
   const cap=+$("cap").value, niv=nivel;
   litrosCalc = Math.max(0, Math.round(cap*(0.9 - niv/100)));
-  const a=ang(niv);
-  $("aguja").style.transform=`rotate(${a}deg)`;
-  $("arcoValor").setAttribute("d",arc(84,A0,a));
-  $("miniAguja").style.transform=`rotate(${a}deg)`;
+  $("miniAguja").style.transform=`rotate(${ang(niv)*0.9}deg)`;
   $("liqG").style.transform=`translateY(${132-96*niv/100-6}px)`;
   $("pctTanque").textContent=niv+"%";
   $("capTxt").textContent=cap.toLocaleString("es-MX")+" L";
@@ -807,21 +1063,23 @@ function calcular(){
   else if(niv<=30){est.className="estado medio";est.textContent="Te queda poco";}
   else{est.className="estado ok";est.textContent="Nivel bien";}
   const d=$("dial"); d.setAttribute("aria-valuenow",niv); d.setAttribute("aria-valuetext",niv+" por ciento");
+  document.querySelectorAll("#chipsNivel button").forEach(b=>b.classList.toggle("on",+b.dataset.v===niv));
   $("rLitros").textContent = litrosCalc + " L";
   $("rCosto").textContent = mxn(litrosCalc*CONFIG.precioLitro);
   $("notaPrecio").textContent = "Estimado con $" + CONFIG.precioLitro.toFixed(2) + " por litro (" + CONFIG.vigencia + ").";
+  if(window.__consReady) calcConsumo();
 }
-// arrastrar la aguja
+// arrastrar el punto / la aguja
 (()=>{
-  const d=$("dial"); let on=false;
+  const d=$("dial"), svg=d.querySelector("svg"); let on=false;
   const mover=e=>{
-    const r=d.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2);
+    const r=svg.getBoundingClientRect(), s=r.width/240;
+    const x=e.clientX-(r.left+CX*s), y=e.clientY-(r.top+CY*s);
     let a=Math.atan2(x,-y)*180/Math.PI;
-    if(a<A0) a = a<-180+ (180+A0)/2 ? A1 : A0;   // zona muerta inferior
-    a=Math.max(A0,Math.min(A1,a));
-    setNivel((a-A0)/(A1-A0)*100);
+    if(a<A0||a>A1) a = (a<0 ? A0 : A1);
+    setNivel((a-A0)/(A1-A0)*100,true);
   };
-  d.addEventListener("pointerdown",e=>{on=true;d.classList.add("arrastrando");d.setPointerCapture(e.pointerId);mover(e);});
+  d.addEventListener("pointerdown",e=>{on=true;d.classList.add("arrastrando");d.setPointerCapture(e.pointerId);mover(e);e.preventDefault();});
   d.addEventListener("pointermove",e=>{if(on)mover(e);});
   const fin=()=>{on=false;d.classList.remove("arrastrando");};
   d.addEventListener("pointerup",fin); d.addEventListener("pointercancel",fin);
@@ -831,7 +1089,9 @@ function calcular(){
   });
   $("mas").addEventListener("click",()=>setNivel(nivel+5));
   $("menos").addEventListener("click",()=>setNivel(nivel-5));
+  document.querySelectorAll("#chipsNivel button").forEach(b=>b.addEventListener("click",()=>setNivel(+b.dataset.v)));
 })();
+pintarMedidor(nivel);
 $("cap").addEventListener("change", calcular);
 calcular();
 
@@ -970,6 +1230,120 @@ $("gcBtn").addEventListener("click",()=>{ $("nGiro").value=$("gcBtn").dataset.se
 pintarGiro("pan");
 
 document.getElementById("anio").textContent=new Date().getFullYear();
+
+// ===== Calculadora de consumo (HU2 / HU4) =====
+const TEC={dens:0.54,mj:50,quem:2.22,horno:3.5,sec:6.5,secH:0.75,cal:3,pilotoKgDia:113/365,lpm:8,dT:25,efPaso:0.85,efDep:0.78,solar:0.40,maxLlen:0.90,aviso:0.20};
+const kWhKg=TEC.mj/3.6;                   // 13.9 kWh por kg
+const kgPorKWh=kw=>kw/kWhKg;
+function kgRegadera(min,ef){return (min*TEC.lpm*4.186*TEC.dT)/(ef*TEC.mj*1000)}
+let cSync=false;
+function calcConsumo(){
+  if(!$("cCap")) return;
+  if(!cSync){ $("cCap").value=$("cap").value; $("cNivel").value=nivel; }
+  const cap=+$("cCap").value, niv=+$("cNivel").value/100, precio=parseFloat($("cPrecio").value)||CONFIG.precioLitro;
+  $("cNivelTxt").textContent=Math.round(niv*100)+"%";
+  const maxL=Math.max(0,cap*(TEC.maxLlen-niv));
+  let pesos=parseFloat($("cPesos").value)||0;
+  let litros=pesos/precio, aviso="";
+  if(litros>maxL){aviso=`A tu tanque solo le caben ${Math.round(maxL)} L (≈ ${mxn(maxL*precio)}) para no pasar del 90%. Calculamos con esa cantidad.`;litros=maxL;}
+  $("cAviso").textContent=aviso; $("cAviso").classList.toggle("on",!!aviso);
+  const despues=niv+litros/cap;
+  $("cLitros").textContent=litros.toLocaleString("es-MX",{maximumFractionDigits:0})+" L";
+  $("cDespues").textContent=Math.round(despues*100)+"%";
+  // aparatos → kg/día
+  const det=[];
+  if($("aEstufa").checked){const q=+$("aQuem").value,h=+$("aHorno").value;det.push(["🍳 Estufa y horno",kgPorKWh(TEC.quem)*q/60+kgPorKWh(TEC.horno)*h/7,"#F0762B","eEstufa"]);}else $("eEstufa").textContent="";
+  if($("aAgua").checked){
+    const tipo=$("aTipo").value,p=+$("aPers").value,m=+$("aMin").value;
+    let kg=p*kgRegadera(m,tipo==="deposito"?TEC.efDep:TEC.efPaso);
+    if(tipo==="solar") kg*=TEC.solar;
+    if(tipo==="deposito"&&$("aPiloto").checked) kg+=TEC.pilotoKgDia;
+    det.push(["🚿 Agua caliente",kg,"#D9232E","eAgua"]);
+  } else $("eAgua").textContent="";
+  if($("aSec").checked){det.push(["👕 Secadora",kgPorKWh(TEC.sec)*TEC.secH*(+$("aSecN").value)/7,"#F5B21E","eSec"]);}else $("eSec").textContent="";
+  if($("aCal").checked){det.push(["🔥 Calefactor",kgPorKWh(TEC.cal)*(+$("aCalH").value),"#8FB8E8","eCal"]);}else $("eCal").textContent="";
+  const kgDia=det.reduce((s,d)=>s+d[1],0), lDia=kgDia/TEC.dens, lMes=lDia*30.4;
+  det.forEach(d=>$(d[3]).textContent=(d[1]/TEC.dens*30.4).toFixed(0)+" L/mes");
+  const util=cap*Math.max(0,despues-TEC.aviso);
+  if(lDia>0){
+    const dias=util/lDia;
+    $("rDias").textContent=dias>=1?Math.floor(dias)+" días":"menos de 1 día";
+    const f=new Date(Date.now()+dias*864e5);
+    $("rFecha").textContent=util>0?"Recarga cerca del "+f.toLocaleDateString("es-MX",{day:"numeric",month:"long"})+" (cuando marque 20%)":"Tu tanque ya está en 20% o menos: pide hoy";
+  } else { $("rDias").textContent="—"; $("rFecha").textContent="Activa al menos un aparato"; }
+  $("rDia").textContent=lDia.toFixed(1)+" L";
+  $("rMes").textContent=Math.round(lMes)+" L";
+  $("rGasto").textContent=mxn(lMes*precio);
+  const tot=kgDia||1;
+  $("rBarras").innerHTML=det.map(d=>`<div class="barra"><div class="lbl"><span>${d[0]}</span><span>${Math.round(d[1]/tot*100)}%</span></div><div class="bg"><div class="fg" style="width:${(d[1]/tot*100).toFixed(1)}%;background:${d[2]}"></div></div></div>`).join("");
+  // consejo
+  let tip="";
+  const mayor=det.slice().sort((a,b)=>b[1]-a[1])[0];
+  if($("aAgua").checked&&$("aTipo").value==="deposito"&&$("aPiloto").checked) tip="💡 El piloto encendido del boiler gasta unos 113 kg de gas al año (Conuee). Un calentador con encendido electrónico o de paso te ahorra esa cantidad.";
+  else if(mayor&&mayor[0].includes("Agua")) tip="💡 El agua caliente es tu mayor gasto. Bajar 2 minutos cada regadera ahorra cerca de "+Math.round(+$("aPers").value*kgRegadera(2,TEC.efPaso)/TEC.dens*30.4)+" L al mes.";
+  else if(mayor&&mayor[0].includes("Estufa")) tip="💡 Tapar las ollas y usar la flama del tamaño de la olla reduce el consumo de la estufa.";
+  else if(mayor&&mayor[0].includes("Calefactor")) tip="💡 El calefactor consume mucho: úsalo en espacios cerrados pequeños y siempre con ventilación.";
+  else if(mayor&&mayor[0].includes("Secadora")) tip="💡 Junta la ropa para hacer cargas completas en la secadora.";
+  $("rTip").textContent=tip; $("rTip").style.display=tip?"block":"none";
+  window.__cons={cap,niv,litros,despues,lDia,lMes,precio};
+}
+(()=>{
+  window.__consReady=true;
+  $("cPrecio").value=CONFIG.precioLitro.toFixed(2);
+  const vals=[["aQuem","vQuem"],["aHorno","vHorno"],["aPers","vPers"],["aMin","vMin"],["aSecN","vSec"],["aCalH","vCal"]];
+  vals.forEach(([i,v])=>$(i).addEventListener("input",()=>{$(v).textContent=$(i).value;calcConsumo();}));
+  ["aEstufa","aAgua","aSec","aCal"].forEach(id=>$(id).addEventListener("change",e=>{e.target.closest(".aparato").classList.toggle("on",e.target.checked);calcConsumo();}));
+  $("aTipo").addEventListener("change",()=>{$("wPiloto").hidden=$("aTipo").value!=="deposito";calcConsumo();});
+  $("wPiloto").hidden=true;
+  ["aPiloto","cPrecio"].forEach(id=>$(id).addEventListener("input",calcConsumo));
+  $("cPesos").addEventListener("input",()=>{document.querySelectorAll("#cChips button").forEach(b=>b.classList.toggle("on",b.dataset.v===$("cPesos").value));calcConsumo();});
+  document.querySelectorAll("#cChips button").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.v==="lleno"){const cap=+$("cCap").value,niv=+$("cNivel").value/100,pr=parseFloat($("cPrecio").value)||CONFIG.precioLitro;$("cPesos").value=Math.round(Math.max(0,cap*(TEC.maxLlen-niv))*pr);}
+    else $("cPesos").value=b.dataset.v;
+    document.querySelectorAll("#cChips button").forEach(x=>x.classList.toggle("on",x===b));calcConsumo();
+  }));
+  // sincronizar con la calculadora del tanque
+  $("cCap").addEventListener("change",()=>{$("cap").value=$("cCap").value;cSync=true;calcular();cSync=false;});
+  $("cNivel").addEventListener("input",()=>{cSync=true;setNivel(+$("cNivel").value,true);cSync=false;});
+  $("cPedir").addEventListener("click",()=>{
+    const c=window.__cons||{};
+    const msg="¡Hola TOMZA! Quiero programar mi recarga 🚚\n\n🛢️ Tanque: "+c.cap+" L\n📉 Medidor ahora: "+Math.round(c.niv*100)+"%\n💰 Quiero cargar: "+mxn((c.litros||0)*c.precio)+" (≈ "+Math.round(c.litros||0)+" L)\n📊 Consumo estimado: "+Math.round(c.lMes||0)+" L al mes\n\n¿Qué día y hora me pueden entregar?";
+    window.open(waLink(msg),"_blank","noopener");
+  });
+  calcConsumo();
+})();
+
+
+// ===== HU1: instalar como app =====
+(()=>{
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  let prompt=null;
+  const btns=[...document.querySelectorAll("[data-instalar]")];
+  const verBotones=v=>btns.forEach(b=>{ if(b.closest("li")) b.closest("li").style.display=v?"":"none"; else b.hidden=!v; });
+  const leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  if(standalone){ verBotones(false); return; }
+  verBotones(true);
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e;});
+  window.addEventListener("appinstalled",()=>{verBotones(false);$("appBanner").hidden=true;});
+  const ma=$("modalApp");
+  const abrirGuia=()=>{ $("pasosIOS").hidden=!ios; $("pasosOtro").hidden=ios; ma.classList.add("on"); document.body.style.overflow="hidden"; };
+  const cerrarGuia=()=>{ ma.classList.remove("on"); document.body.style.overflow=""; };
+  ma.addEventListener("click",e=>{ if(e.target===ma||e.target.hasAttribute("data-cerrar")) cerrarGuia(); });
+  btns.forEach(b=>b.addEventListener("click",async e=>{
+    e.preventDefault(); $("menu").classList.remove("abierto");
+    if(prompt){ prompt.prompt(); const r=await prompt.userChoice.catch(()=>null); prompt=null; if(r&&r.outcome==="accepted"){$("appBanner").hidden=true;} }
+    else abrirGuia();
+  }));
+  // banner en celular, una vez cada 7 días si lo cierran
+  const movil=matchMedia("(max-width:900px)").matches;
+  const cerrado=+leer("tomzaBannerX")||0;
+  if(movil && Date.now()-cerrado>7*864e5) setTimeout(()=>{$("appBanner").hidden=false;},4000);
+  $("appBannerX").addEventListener("click",()=>{$("appBanner").hidden=true;guardar("tomzaBannerX",Date.now());});
+})();
+if("serviceWorker" in navigator && location.protocol==="https:"){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
+
 // Tabs
 document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));

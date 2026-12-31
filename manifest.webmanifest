@@ -1,0 +1,21 @@
+{
+  "name": "Gas a Domicilio TOMZA Querétaro",
+  "short_name": "Gas TOMZA",
+  "description": "Pide gas LP a domicilio, calcula tu carga y tu consumo.",
+  "lang": "es-MX",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1A3D7C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "¿Cuánto gas ocupo?", "url": "./#consumo", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Pedir gas", "url": "./#calcula", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
