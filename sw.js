@@ -1,5 +1,5 @@
 /* Service worker de Gas TOMZA: la página abre rápido y funciona sin conexión. */
-const VERSION = 'tomza-v4';
+const VERSION = 'tomza-v5';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/logo-tomza.png', 'assets/hero-pipa.jpg', 'assets/logo-figra-gas.jpg', 'assets/logo-gas-conin.png',

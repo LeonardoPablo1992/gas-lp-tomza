@@ -38,7 +38,7 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(15,42,92,.08)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .nav img{height:46px;display:block}
-.nav ul{display:flex;gap:22px;list-style:none;font-weight:700;font-size:.92rem;color:var(--azul)}
+.nav ul{display:flex;gap:18px;list-style:none;font-weight:700;font-size:.92rem;color:var(--azul)}
 .nav ul a{text-decoration:none;white-space:nowrap}
 .nav .btn{white-space:nowrap}
 .solo-movil{display:none}
@@ -70,7 +70,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rg
 .hero-img img{width:100%;display:block}
 
 /* Beneficios */
-.beneficios{margin-top:-34px;position:relative;z-index:2}
+.beneficios{margin-top:10px;position:relative;z-index:2}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:#fff;border-radius:var(--radio);padding:22px;box-shadow:0 10px 30px rgba(15,42,92,.10);border-top:5px solid var(--rojo)}
 .card:nth-child(2){border-top-color:var(--azul)}
@@ -300,7 +300,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   .resultado .v{font-size:1.4rem}
 }
 
-@media (max-width:1100px){
+@media (max-width:1300px){
   .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 20px;gap:16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
   .nav ul.abierto{display:flex}
   .solo-movil{display:list-item}
@@ -392,7 +392,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 @media (max-width:760px){.cons-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== App instalable ===== */
-@media (max-width:1439px){.btn-app{display:none!important}}
+@media (max-width:1799px){.btn-app{display:none!important}}
 .btn-app{background:#fff;color:var(--azul);border:2px solid var(--azul);padding:9px 16px;font-size:.88rem}
 .app-banner{position:fixed;left:12px;right:84px;bottom:14px;z-index:70;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 14px 36px rgba(15,42,92,.28);border:1px solid #E3E8F0;animation:fade .3s}
 .app-banner[hidden]{display:none}
@@ -407,6 +407,29 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 
 .pasos-app[hidden]{display:none}
 .chk[hidden]{display:none!important}
+
+/* ===== Portada: consumo primero ===== */
+.btn-amarillo{background:var(--amarillo);color:var(--azul-osc);box-shadow:0 6px 18px rgba(245,178,30,.45)}
+.btn-amarillo:hover{background:#FFC53D}
+.consumo-top{padding-top:56px}
+/* ===== Burbuja grande "Pide tu gas" ===== */
+.burbuja{position:fixed;right:18px;bottom:18px;z-index:65;display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(135deg,#25D366,#12A150);color:#fff;border-radius:999px 999px 10px 999px;padding:12px 22px 12px 12px;box-shadow:0 16px 36px rgba(18,161,80,.45);animation:burPulso 2.6s infinite;transition:transform .2s}
+.burbuja:hover{transform:translateY(-3px) scale(1.02)}
+.burbuja::after{content:"";position:absolute;right:-2px;bottom:-9px;border:10px solid transparent;border-top-color:#12A150;border-right-width:0;transform:rotate(8deg)}
+.bur-ico{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.bur-ico svg{width:34px;height:34px}
+.bur-txt{display:flex;flex-direction:column;line-height:1.1}
+.bur-txt b{font-size:1.15rem;font-weight:800}
+.bur-txt small{font-size:.72rem;font-weight:700;opacity:.9;margin-top:3px}
+@keyframes burPulso{0%{box-shadow:0 16px 36px rgba(18,161,80,.45),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 16px 36px rgba(18,161,80,.45),0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 16px 36px rgba(18,161,80,.45),0 0 0 0 rgba(37,211,102,0)}}
+@media (max-width:620px){
+  .burbuja{right:12px;bottom:12px;padding:9px 16px 9px 9px;gap:9px}
+  .bur-ico{width:46px;height:46px}.bur-ico svg{width:28px;height:28px}
+  .bur-txt b{font-size:.98rem}.bur-txt small{font-size:.66rem}
+  .app-banner{bottom:92px;right:12px}
+  body{padding-bottom:84px}
+}
+@media (min-width:621px){.app-banner{bottom:110px}}
 </style>
 </head>
 <body>
@@ -416,10 +439,10 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   <div class="wrap nav">
     <a href="#inicio"><img src="assets/logo-tomza.png" alt="TOMZA"></a>
     <ul id="menu">
+      <li><a href="#consumo">¿Cuánto gas ocupo?</a></li>
       <li><a href="#" data-abrir-litros>Mi dinero en litros</a></li>
       <li><a href="#calcula">Calcula tu gas</a></li>
-      <li><a href="#consumo">¿Cuánto gas ocupo?</a></li>
-      <li><a href="#como">Cómo pedir</a></li>
+            <li><a href="#como">Cómo pedir</a></li>
       <li><a href="#seguridad">Seguridad</a></li>
       <li class="solo-movil"><a href="#" data-instalar>📲 Instalar app</a></li>
       <li class="solo-movil"><a href="#negocios" style="background:var(--amarillo);color:var(--azul-osc);padding:8px 14px;border-radius:999px">🏢 Negocios</a></li>
@@ -439,6 +462,7 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
       <h1>Gas seguro, <span class="tag"><span>rápido</span></span> y confiable</h1>
       <p class="lead">Llegamos hasta tu hogar. Pide por WhatsApp, te confirmamos la hora de entrega y recibes tus litros completos.</p>
       <div class="ctas">
+        <a class="btn btn-amarillo" href="#consumo">🔥 ¿Cuánto gas ocupa mi casa?</a>
         <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Pedir por WhatsApp</a>
         <button class="btn btn-blanco" type="button" data-abrir-litros>💰 ¿Cuánto me rinde mi dinero?</button>
       </div>
@@ -447,6 +471,120 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
     <div class="hero-img"><img src="assets/hero-pipa.jpg" alt="Pipa de gas TOMZA en un fraccionamiento"></div>
   </div>
 </section>
+
+<section class="bloque gris consumo-top" id="consumo">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Calculadora de consumo</span>
+      <h2>¿Cuánto gas ocupa mi casa?</h2>
+      <p>Dinos cómo está tu tanque, cuánto vas a cargar y qué aparatos usas. Te decimos cuánto te dura la carga y cuándo te toca recargar.</p>
+    </div>
+
+    <div class="cons-grid">
+      <div class="panel">
+        <h3><span class="num">1</span> Tu tanque y tu recarga</h3>
+        <div class="fila">
+          <div><label for="cCap">Capacidad del tanque</label>
+            <select id="cCap"><option value="120">120 L</option><option value="180">180 L</option><option value="300" selected>300 L</option><option value="500">500 L</option><option value="1000">1,000 L</option></select></div>
+          <div><label for="cPrecio">Precio por litro</label>
+            <div class="monto-input"><b>$</b><input type="number" id="cPrecio" step="0.01" min="1" inputmode="decimal"></div></div>
+        </div>
+        <label for="cNivel">% del medidor antes de recargar: <b id="cNivelTxt">20%</b></label>
+        <input type="range" id="cNivel" min="5" max="85" step="1" value="20">
+        <label for="cPesos">¿Cuánto vas a cargar? (pesos)</label>
+        <div class="monto-input"><b>$</b><input type="number" id="cPesos" min="0" step="50" value="1000" inputmode="numeric"></div>
+        <div class="chips" id="cChips"><button type="button" data-v="500">$500</button><button type="button" data-v="1000" class="on">$1,000</button><button type="button" data-v="1500">$1,500</button><button type="button" data-v="2000">$2,000</button><button type="button" data-v="lleno">Llenar</button></div>
+        <div class="carga-res">
+          <div><span class="k">Litros que cargas</span><span class="v" id="cLitros">—</span></div>
+          <div><span class="k">Tu tanque queda en</span><span class="v" id="cDespues">—</span></div>
+        </div>
+        <div class="cons-aviso" id="cAviso"></div>
+      </div>
+
+      <div class="panel">
+        <h3><span class="num">2</span> Tus aparatos de gas</h3>
+        <div class="aparato on" data-ap="estufa">
+          <label class="ap-head"><input type="checkbox" id="aEstufa" checked><span>🍳 Estufa y horno</span><em id="eEstufa"></em></label>
+          <div class="ap-body">
+            <label>Minutos con quemadores encendidos al día: <b id="vQuem">120</b></label><input type="range" id="aQuem" min="0" max="360" step="15" value="120">
+            <label>Horas de horno a la semana: <b id="vHorno">1</b></label><input type="range" id="aHorno" min="0" max="14" step="0.5" value="1">
+          </div>
+        </div>
+        <div class="aparato on" data-ap="agua">
+          <label class="ap-head"><input type="checkbox" id="aAgua" checked><span>🚿 Agua caliente</span><em id="eAgua"></em></label>
+          <div class="ap-body">
+            <label for="aTipo">Tipo de calentador</label>
+            <select id="aTipo"><option value="paso">Calentador de paso (instantáneo)</option><option value="deposito">Boiler de depósito</option><option value="solar">Solar con respaldo de gas</option></select>
+            <label class="chk" id="wPiloto"><input type="checkbox" id="aPiloto" checked> El piloto queda encendido todo el día</label>
+            <label>Personas que se bañan al día: <b id="vPers">4</b></label><input type="range" id="aPers" min="1" max="10" step="1" value="4">
+            <label>Minutos de regadera por persona: <b id="vMin">8</b></label><input type="range" id="aMin" min="3" max="25" step="1" value="8">
+          </div>
+        </div>
+        <div class="aparato" data-ap="secadora">
+          <label class="ap-head"><input type="checkbox" id="aSec"><span>👕 Secadora de ropa</span><em id="eSec"></em></label>
+          <div class="ap-body">
+            <label>Cargas a la semana: <b id="vSec">3</b></label><input type="range" id="aSecN" min="1" max="14" step="1" value="3">
+          </div>
+        </div>
+        <div class="aparato" data-ap="calefactor">
+          <label class="ap-head"><input type="checkbox" id="aCal"><span>🔥 Calefactor</span><em id="eCal"></em></label>
+          <div class="ap-body">
+            <label>Horas al día (temporada de frío): <b id="vCal">2</b></label><input type="range" id="aCalH" min="0.5" max="12" step="0.5" value="2">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel cons-res">
+        <h3><span class="num">3</span> Tu resultado</h3>
+        <div class="dura">
+          <span class="k">Tu carga te dura aprox.</span>
+          <span class="v" id="rDias">—</span>
+          <span class="s" id="rFecha"></span>
+        </div>
+        <div class="kpis">
+          <div><span class="k">Consumo diario</span><span class="v" id="rDia">—</span></div>
+          <div><span class="k">Al mes</span><span class="v" id="rMes">—</span></div>
+          <div><span class="k">Gasto al mes</span><span class="v" id="rGasto">—</span></div>
+        </div>
+        <div class="barras" id="rBarras"></div>
+        <p class="tip" id="rTip"></p>
+        <button class="btn btn-wa" id="cPedir" type="button" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Programar mi recarga</button>
+        <p class="nota">Es una estimación con datos oficiales y fichas técnicas; tu consumo real depende de tus aparatos y costumbres.</p>
+      </div>
+    </div>
+
+    <details class="fuentes" id="fuentes">
+      <summary>📐 Datos técnicos y fuentes (para ingenieros)</summary>
+      <div class="fuentes-body">
+        <p><b>Cómo calculamos:</b> cada aparato se convierte a kilogramos de gas por día con <code>kg/h = potencia (kW) × 3.6 ÷ 50 MJ/kg</code>. Para el agua caliente usamos la energía para calentar el agua de la regadera: <code>kg = litros × 4.186 kJ/kg·°C × ΔT ÷ (eficiencia × 50,000 kJ/kg)</code>. Los kilos se pasan a litros con la densidad del gas LP. La duración de la carga es el gas que queda arriba del 20% del medidor dividido entre el consumo diario.</p>
+        <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Dato</th><th>Valor usado</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Densidad del gas LP</td><td>0.54 kg/L</td><td>Comisión Reguladora de Energía (densidad promedio del gas LP nacional). Coincide con la relación entre los precios máximos por kg y por litro que publica la CNE (Querétaro: $20.82/kg y $11.24/L).</td></tr>
+            <tr><td>Contenido energético</td><td>50 MJ/kg</td><td>SENER (2019), citado en <a href="https://conahcyt.mx/wp-content/uploads/pronaces/micrositios/energia_y_cambio_climatico/energia/cuadernos_tematicos/Cuaderno_Tematico_I_Pronaces_ECC_ISBN_final.pdf" target="_blank" rel="noopener">Patrones de consumo energético en el sector residencial de México</a> (CONAHCYT, con datos de Conuee)</td></tr>
+            <tr><td>Referencia: estufa</td><td>150 kg/vivienda·año</td><td>SENER (2011), mismo documento</td></tr>
+            <tr><td>Referencia: calentador de agua</td><td>186.7 kg/vivienda·año</td><td>GIZ (2017), mismo documento</td></tr>
+            <tr><td>Referencia: calefactor</td><td>361 kg/vivienda·año</td><td>SENER (2011), mismo documento</td></tr>
+            <tr><td>Solar con respaldo de gas</td><td>El gas cubre 40% del agua caliente</td><td>Supuesto del mismo documento (respaldo 40% del tiempo)</td></tr>
+            <tr><td>Piloto de calentador encendido</td><td>113 kg/año (0.31 kg/día)</td><td><a href="https://www.gob.mx/cms/uploads/attachment/file/863928/EE_AGUA__1__compressed.pdf" target="_blank" rel="noopener">Conuee – Eficiencia en calentamiento de agua</a></td></tr>
+            <tr><td>Quemador de estufa</td><td>8,000 kJ/h (2.2 kW)</td><td>Ficha técnica de estufa Mabe (quemadores estándar)</td></tr>
+            <tr><td>Calentador de paso</td><td>Eficiencia 85%</td><td>Fichas Bosch Confort (92–94%) y mínimos de la <a href="https://dof.gob.mx/normasOficiales/8724/sener11_C/sener11_C.html" target="_blank" rel="noopener">NOM-003-ENER-2021</a>; usamos un valor conservador</td></tr>
+            <tr><td>Boiler de depósito</td><td>Eficiencia 78%</td><td>Fichas Calorex Maximus (75–79%) y Truper (carga térmica 2.8 kW)</td></tr>
+            <tr><td>Regadera</td><td>8 L/min, agua de 15 °C a 40 °C (ΔT 25 °C)</td><td>Supuesto de cálculo (mismo ΔT que usan las fichas de calentadores)</td></tr>
+            <tr><td>Horno</td><td>3.5 kW</td><td>Valor típico de fabricante (estimado)</td></tr>
+            <tr><td>Secadora de ropa</td><td>6.5 kW, 45 min por carga</td><td>Valor típico de fabricante (estimado)</td></tr>
+            <tr><td>Calefactor</td><td>3 kW</td><td>Valor típico de fabricante (estimado)</td></tr>
+            <tr><td>Llenado máximo del tanque</td><td>90%</td><td><a href="https://www.transparencia.cdmx.gob.mx/storage/app/uploads/public/5d3/0a5/26d/5d30a526dff74540581919.pdf" target="_blank" rel="noopener">Recomendación de Protección Civil CDMX</a>; algunas guías piden 80% (<a href="https://www.coyoacan.cdmx.gob.mx/Vistas/modulos/que/fuga/guia%20gas.pdf" target="_blank" rel="noopener">Coyoacán</a>)</td></tr>
+            <tr><td>Precio por litro</td><td>Editable</td><td>Precio máximo semanal de la Comisión Nacional de Energía (CNE)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
 
 <div class="wrap beneficios">
   <div class="grid4">
@@ -611,119 +749,6 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   </div>
 </section>
 
-
-<section class="bloque" id="consumo">
-  <div class="wrap">
-    <div class="titulo">
-      <span class="eyebrow">Calculadora de consumo</span>
-      <h2>¿Cuánto gas ocupo en mi casa?</h2>
-      <p>Dinos cómo está tu tanque, cuánto vas a cargar y qué aparatos usas. Te decimos cuánto te dura la carga y cuándo te toca recargar.</p>
-    </div>
-
-    <div class="cons-grid">
-      <div class="panel">
-        <h3><span class="num">1</span> Tu tanque y tu recarga</h3>
-        <div class="fila">
-          <div><label for="cCap">Capacidad del tanque</label>
-            <select id="cCap"><option value="120">120 L</option><option value="180">180 L</option><option value="300" selected>300 L</option><option value="500">500 L</option><option value="1000">1,000 L</option></select></div>
-          <div><label for="cPrecio">Precio por litro</label>
-            <div class="monto-input"><b>$</b><input type="number" id="cPrecio" step="0.01" min="1" inputmode="decimal"></div></div>
-        </div>
-        <label for="cNivel">% del medidor antes de recargar: <b id="cNivelTxt">20%</b></label>
-        <input type="range" id="cNivel" min="5" max="85" step="1" value="20">
-        <label for="cPesos">¿Cuánto vas a cargar? (pesos)</label>
-        <div class="monto-input"><b>$</b><input type="number" id="cPesos" min="0" step="50" value="1000" inputmode="numeric"></div>
-        <div class="chips" id="cChips"><button type="button" data-v="500">$500</button><button type="button" data-v="1000" class="on">$1,000</button><button type="button" data-v="1500">$1,500</button><button type="button" data-v="2000">$2,000</button><button type="button" data-v="lleno">Llenar</button></div>
-        <div class="carga-res">
-          <div><span class="k">Litros que cargas</span><span class="v" id="cLitros">—</span></div>
-          <div><span class="k">Tu tanque queda en</span><span class="v" id="cDespues">—</span></div>
-        </div>
-        <div class="cons-aviso" id="cAviso"></div>
-      </div>
-
-      <div class="panel">
-        <h3><span class="num">2</span> Tus aparatos de gas</h3>
-        <div class="aparato on" data-ap="estufa">
-          <label class="ap-head"><input type="checkbox" id="aEstufa" checked><span>🍳 Estufa y horno</span><em id="eEstufa"></em></label>
-          <div class="ap-body">
-            <label>Minutos con quemadores encendidos al día: <b id="vQuem">120</b></label><input type="range" id="aQuem" min="0" max="360" step="15" value="120">
-            <label>Horas de horno a la semana: <b id="vHorno">1</b></label><input type="range" id="aHorno" min="0" max="14" step="0.5" value="1">
-          </div>
-        </div>
-        <div class="aparato on" data-ap="agua">
-          <label class="ap-head"><input type="checkbox" id="aAgua" checked><span>🚿 Agua caliente</span><em id="eAgua"></em></label>
-          <div class="ap-body">
-            <label for="aTipo">Tipo de calentador</label>
-            <select id="aTipo"><option value="paso">Calentador de paso (instantáneo)</option><option value="deposito">Boiler de depósito</option><option value="solar">Solar con respaldo de gas</option></select>
-            <label class="chk" id="wPiloto"><input type="checkbox" id="aPiloto" checked> El piloto queda encendido todo el día</label>
-            <label>Personas que se bañan al día: <b id="vPers">4</b></label><input type="range" id="aPers" min="1" max="10" step="1" value="4">
-            <label>Minutos de regadera por persona: <b id="vMin">8</b></label><input type="range" id="aMin" min="3" max="25" step="1" value="8">
-          </div>
-        </div>
-        <div class="aparato" data-ap="secadora">
-          <label class="ap-head"><input type="checkbox" id="aSec"><span>👕 Secadora de ropa</span><em id="eSec"></em></label>
-          <div class="ap-body">
-            <label>Cargas a la semana: <b id="vSec">3</b></label><input type="range" id="aSecN" min="1" max="14" step="1" value="3">
-          </div>
-        </div>
-        <div class="aparato" data-ap="calefactor">
-          <label class="ap-head"><input type="checkbox" id="aCal"><span>🔥 Calefactor</span><em id="eCal"></em></label>
-          <div class="ap-body">
-            <label>Horas al día (temporada de frío): <b id="vCal">2</b></label><input type="range" id="aCalH" min="0.5" max="12" step="0.5" value="2">
-          </div>
-        </div>
-      </div>
-
-      <div class="panel cons-res">
-        <h3><span class="num">3</span> Tu resultado</h3>
-        <div class="dura">
-          <span class="k">Tu carga te dura aprox.</span>
-          <span class="v" id="rDias">—</span>
-          <span class="s" id="rFecha"></span>
-        </div>
-        <div class="kpis">
-          <div><span class="k">Consumo diario</span><span class="v" id="rDia">—</span></div>
-          <div><span class="k">Al mes</span><span class="v" id="rMes">—</span></div>
-          <div><span class="k">Gasto al mes</span><span class="v" id="rGasto">—</span></div>
-        </div>
-        <div class="barras" id="rBarras"></div>
-        <p class="tip" id="rTip"></p>
-        <button class="btn btn-wa" id="cPedir" type="button" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg> Programar mi recarga</button>
-        <p class="nota">Es una estimación con datos oficiales y fichas técnicas; tu consumo real depende de tus aparatos y costumbres.</p>
-      </div>
-    </div>
-
-    <details class="fuentes" id="fuentes">
-      <summary>📐 Datos técnicos y fuentes (para ingenieros)</summary>
-      <div class="fuentes-body">
-        <p><b>Cómo calculamos:</b> cada aparato se convierte a kilogramos de gas por día con <code>kg/h = potencia (kW) × 3.6 ÷ 50 MJ/kg</code>. Para el agua caliente usamos la energía para calentar el agua de la regadera: <code>kg = litros × 4.186 kJ/kg·°C × ΔT ÷ (eficiencia × 50,000 kJ/kg)</code>. Los kilos se pasan a litros con la densidad del gas LP. La duración de la carga es el gas que queda arriba del 20% del medidor dividido entre el consumo diario.</p>
-        <div class="tabla-scroll">
-        <table>
-          <thead><tr><th>Dato</th><th>Valor usado</th><th>Fuente</th></tr></thead>
-          <tbody>
-            <tr><td>Densidad del gas LP</td><td>0.54 kg/L</td><td>Comisión Reguladora de Energía (densidad promedio del gas LP nacional). Coincide con la relación entre los precios máximos por kg y por litro que publica la CNE (Querétaro: $20.82/kg y $11.24/L).</td></tr>
-            <tr><td>Contenido energético</td><td>50 MJ/kg</td><td>SENER (2019), citado en <a href="https://conahcyt.mx/wp-content/uploads/pronaces/micrositios/energia_y_cambio_climatico/energia/cuadernos_tematicos/Cuaderno_Tematico_I_Pronaces_ECC_ISBN_final.pdf" target="_blank" rel="noopener">Patrones de consumo energético en el sector residencial de México</a> (CONAHCYT, con datos de Conuee)</td></tr>
-            <tr><td>Referencia: estufa</td><td>150 kg/vivienda·año</td><td>SENER (2011), mismo documento</td></tr>
-            <tr><td>Referencia: calentador de agua</td><td>186.7 kg/vivienda·año</td><td>GIZ (2017), mismo documento</td></tr>
-            <tr><td>Referencia: calefactor</td><td>361 kg/vivienda·año</td><td>SENER (2011), mismo documento</td></tr>
-            <tr><td>Solar con respaldo de gas</td><td>El gas cubre 40% del agua caliente</td><td>Supuesto del mismo documento (respaldo 40% del tiempo)</td></tr>
-            <tr><td>Piloto de calentador encendido</td><td>113 kg/año (0.31 kg/día)</td><td><a href="https://www.gob.mx/cms/uploads/attachment/file/863928/EE_AGUA__1__compressed.pdf" target="_blank" rel="noopener">Conuee – Eficiencia en calentamiento de agua</a></td></tr>
-            <tr><td>Quemador de estufa</td><td>8,000 kJ/h (2.2 kW)</td><td>Ficha técnica de estufa Mabe (quemadores estándar)</td></tr>
-            <tr><td>Calentador de paso</td><td>Eficiencia 85%</td><td>Fichas Bosch Confort (92–94%) y mínimos de la <a href="https://dof.gob.mx/normasOficiales/8724/sener11_C/sener11_C.html" target="_blank" rel="noopener">NOM-003-ENER-2021</a>; usamos un valor conservador</td></tr>
-            <tr><td>Boiler de depósito</td><td>Eficiencia 78%</td><td>Fichas Calorex Maximus (75–79%) y Truper (carga térmica 2.8 kW)</td></tr>
-            <tr><td>Regadera</td><td>8 L/min, agua de 15 °C a 40 °C (ΔT 25 °C)</td><td>Supuesto de cálculo (mismo ΔT que usan las fichas de calentadores)</td></tr>
-            <tr><td>Horno</td><td>3.5 kW</td><td>Valor típico de fabricante (estimado)</td></tr>
-            <tr><td>Secadora de ropa</td><td>6.5 kW, 45 min por carga</td><td>Valor típico de fabricante (estimado)</td></tr>
-            <tr><td>Calefactor</td><td>3 kW</td><td>Valor típico de fabricante (estimado)</td></tr>
-            <tr><td>Llenado máximo del tanque</td><td>90%</td><td><a href="https://www.transparencia.cdmx.gob.mx/storage/app/uploads/public/5d3/0a5/26d/5d30a526dff74540581919.pdf" target="_blank" rel="noopener">Recomendación de Protección Civil CDMX</a>; algunas guías piden 80% (<a href="https://www.coyoacan.cdmx.gob.mx/Vistas/modulos/que/fuga/guia%20gas.pdf" target="_blank" rel="noopener">Coyoacán</a>)</td></tr>
-            <tr><td>Precio por litro</td><td>Editable</td><td>Precio máximo semanal de la Comisión Nacional de Energía (CNE)</td></tr>
-          </tbody>
-        </table>
-        </div>
-      </div>
-    </details>
-  </div>
-</section>
 
 <section class="bloque" id="como">
   <div class="wrap">
@@ -981,7 +1006,10 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
   </div>
 </div>
 
-<a class="flotante" id="flotWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg></a>
+<a class="burbuja" id="flotWa" href="#" target="_blank" rel="noopener" aria-label="Pide tu gas con nosotros por WhatsApp">
+  <span class="bur-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg></span>
+  <span class="bur-txt"><b>¡Pide tu gas</b><b>con nosotros!</b><small>Escríbenos por WhatsApp</small></span>
+</a>
 
 <script>
 /* ====== CONFIGURACIÓN: edita aquí ====== */
